@@ -626,7 +626,7 @@ body.bars-hidden .navInner{opacity:0;pointer-events:none;
 .exampleBadge{display:inline-block;padding:5px 12px;margin-bottom:10px;border-radius:999px;border:1px solid var(--amber-soft);color:var(--amber-soft);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:11px}
 .codeCard small{display:block;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:11px;color:var(--amber-soft)}
 .codeCard .code{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(34px,9vw,52px);letter-spacing:.06em;
-  margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:font-size .3s ease}
 .codeCard .code span{display:inline-block;animation:codePop .55s var(--spring) both}
 @keyframes codePop{from{opacity:0;transform:translateY(18px) rotate(-4deg) scale(.7)}}
 .codeCard p{color:#ecdcC4;font-weight:600;margin:8px 0 0;font-size:14.5px}
@@ -703,6 +703,7 @@ body.bars-hidden .navInner{opacity:0;pointer-events:none;
 .codeRow button:active{transform:scale(.93)}
 .codeMsg{font-weight:700;font-size:14.5px;line-height:1.5;margin:12px 2px 0;color:var(--dim);transition:color .3s,opacity .3s}
 .codeMsg.good{color:var(--accent)}
+.codeMsg.bad{color:var(--clay)}
 .codeMsg button{color:var(--accent);font-weight:800;text-decoration:underline;padding:2px 2px;min-height:0}
 footer{padding:64px 0 30px;text-align:center;color:var(--dim);font-weight:600}
 
@@ -894,7 +895,7 @@ footer{padding:64px 0 30px;text-align:center;color:var(--dim);font-weight:600}
       <div class="codeCard" id="codeCard">
         <span class="exampleBadge" id="codeExampleBadge">Example</span>
         <small id="codeCardLbl">Example referral code</small>
-        <div class="code" id="codeOut">JAKE-SAM</div>
+        <div class="code" id="codeOut">JAKE-SAM-XXX</div>
         <p id="codeCardSub">Example only — type both names above to make your real code.</p>
       </div>
       <div class="codeActions">
@@ -1082,9 +1083,9 @@ footer{padding:64px 0 30px;text-align:center;color:var(--dim);font-weight:600}
       </div>
       <div class="glass fieldCard">
         <h3>Got a reward code?</h3>
-        <p>$5 off a Deep clean — quote or referral. No code? Skip it.</p>
+        <p>$5 off a Deep clean — quote or referral. Paste the whole code, including the check code at the end. No code? Skip it.</p>
         <div class="codeRow">
-          <input id="codeInput" type="text" autocapitalize="characters" autocomplete="off" placeholder="e.g. JAKE-SAM" maxlength="32" aria-label="Reward code">
+          <input id="codeInput" type="text" autocapitalize="characters" autocomplete="off" placeholder="e.g. JAKE-SAM-XXX" maxlength="64" aria-label="Reward code">
           <button id="codeApply">Apply</button>
         </div>
         <p class="codeMsg" id="codeMsg" aria-live="polite"></p>
@@ -1219,7 +1220,47 @@ var ADDONS=[
 ];
 var state={service:SERVICES[1],addons:{},day:'Today',time:'4:00 PM',dirtService:SERVICES[0],pay:'Cash',code:''};
 function money(n){return '$'+n}
-function discount(){return (state.code&&state.service.id==='deep')?5:0}
+/* Reward codes are signed: NAME-NAME-XXX / QUOTE-NAME-XXX, where XXX is a
+   3-character checksum of the names. Only codes the generator signed
+   validate — a hand-typed JHONNY-SAM (or JHONNY-SAM-ABC with a guessed
+   ending) is rejected. Alphabet skips look-alikes (no I/L/O/U). */
+function rewardChecksum(base){
+  var alpha='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  var s='SLKC-fresh-2026|'+base+'|6202-hserf-CKLS';
+  var h=0x811c9dc5>>>0,i;
+  for(i=0;i<s.length;i++){
+    h=(h^s.charCodeAt(i))>>>0;
+    h=Math.imul(h,0x01000193)>>>0;
+    h=(h^(h>>>13))>>>0;
+    h=Math.imul(h,0x5bd1e995)>>>0;
+    h=(h^(h>>>15))>>>0;
+  }
+  for(i=s.length-1;i>=0;i--){
+    h=(h^(s.charCodeAt(i)+0x9e37))>>>0;
+    h=Math.imul(h,0x85ebca6b)>>>0;
+    h=(h^(h>>>13))>>>0;
+  }
+  h=(h^(h>>>16))>>>0;
+  h=Math.imul(h,0x7feb352d)>>>0;
+  h=(h^(h>>>15))>>>0;
+  return alpha.charAt(h&31)+alpha.charAt((h>>>5)&31)+alpha.charAt((h>>>10)&31);
+}
+function signRewardCode(base){return base+'-'+rewardChecksum(base)}
+function normalizeRewardCode(raw){
+  var code=(raw||'').trim().toUpperCase().replace(/[\s_]+/g,'').replace(/[‐-―−]/g,'-');
+  var m=code.match(/^([A-Z]+-[A-Z]+)-([0-9A-Z]{3})$/);
+  if(m){
+    /* forgive look-alike typing in the check code only: O→0, I/L→1, U→V */
+    var chk=m[2].replace(/O/g,'0').replace(/[IL]/g,'1').replace(/U/g,'V');
+    code=m[1]+'-'+chk;
+  }
+  return code;
+}
+function isValidRewardCode(code){
+  var m=(code||'').match(/^([A-Z]+-[A-Z]+)-([0-9A-HJKMNP-TV-Z]{3})$/);
+  return !!m&&m[2]===rewardChecksum(m[1]);
+}
+function discount(){return (isValidRewardCode(state.code)&&state.service.id==='deep')?5:0}
 function total(){var t=state.service.price;ADDONS.forEach(function(a){if(state.addons[a.id])t+=a.price});return Math.max(0,t-discount())}
 var toastTimer;
 function toast(msg){var t=$('#toast'),was=t.classList.contains('show');t.textContent=msg;t.classList.add('show');
@@ -2751,6 +2792,17 @@ function validateBooking(){
   var d=custPhone().replace(/\D/g,'');
   if(d.length===11&&d.charAt(0)==='1')d=d.slice(1);
   if(d.length!==10)return fieldBad('#phoneField','#custPhone','Add a 10-digit phone number');
+  /* A code typed but never Applied still gets checked before booking:
+     fake ones stop the booking with the error showing, real ones apply
+     first so the customer sees the new total before holding again. */
+  var entered=$('#codeInput').value.trim();
+  if(entered&&normalizeRewardCode(entered)!==state.code){
+    var ok=applyCode(entered);
+    $('.codeRow').scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'center'});
+    toast(ok?'Code applied — check your total, then hold to book':'That reward code isn\'t valid');
+    return false;
+  }
+  if(state.code&&!isValidRewardCode(state.code)){applyCode(state.code);return false}
   return true;
 }
 $('#custName').addEventListener('input',function(){
@@ -2847,24 +2899,39 @@ var genMode='referral',lastGenCode='';
 function nameCode(v){return (v||'').trim().split(/\s+/)[0].replace(/[^a-zA-Z]/g,'').toUpperCase()}
 function genCode(){
   var you=nameCode($('#genYou').value)||'JAKE';
-  if(genMode==='quote')return 'QUOTE-'+you;
-  return you+'-'+(nameCode($('#genFriend').value)||'SAM');
+  var base=(genMode==='quote')?'QUOTE-'+you:you+'-'+(nameCode($('#genFriend').value)||'SAM');
+  return signRewardCode(base);
+}
+function genNamesReady(){
+  if(!nameCode($('#genYou').value)){toast('Add your name first');$('#genYou').focus();return false}
+  if(genMode==='referral'&&!nameCode($('#genFriend').value)){
+    toast('Add your friend\'s name first');$('#genFriend').focus();return false;
+  }
+  return true;
 }
 function renderGenCode(){
-  var code=genCode(),you=nameCode($('#genYou').value),friend=nameCode($('#genFriend').value);
+  var you=nameCode($('#genYou').value),friend=nameCode($('#genFriend').value);
+  var isExample=!you||(genMode==='referral'&&!friend);
+  /* Until real names are in, show XXX instead of a working check code —
+     the example on screen must never be a usable code. */
+  var code=isExample?genCode().slice(0,-3)+'XXX':genCode();
+  /* Longer names + check code shrink to fit — the whole code stays visible. */
+  $('#codeOut').style.fontSize=code.length<=11?''
+    :code.length<=14?'clamp(20px,6.6vw,40px)'
+    :code.length<=18?'clamp(17px,5.4vw,34px)'
+    :code.length<=24?'clamp(14px,4.4vw,28px)':'clamp(11px,3.6vw,22px)';
   if(code!==lastGenCode){
     lastGenCode=code;
     $('#codeOut').innerHTML=code.split('').map(function(ch,i){
       return '<span style="animation-delay:'+(i*35)+'ms">'+ch+'</span>';
     }).join('');
   }
-  var isExample=!you||(genMode==='referral'&&!friend);
   $('#codeExampleBadge').hidden=!isExample;
   $('#codeCardLbl').textContent=(isExample?'Example ':'Your ')+(genMode==='quote'?'quote code':'referral code');
   $('#codeCardSub').textContent=isExample
-    ?'Example only — type '+(genMode==='quote'?'your name':'both names')+' above to make your real code.'
+    ?'Example only — type '+(genMode==='quote'?'your name':'both names')+' above to make your real code, check code and all.'
     :(genMode==='quote'
-      ?'Use it on your next Deep clean — $25 → $20.'
+      ?'Use the whole code, check code included, on your next Deep clean — $25 → $20.'
       :((friend?($('#genFriend').value.trim().split(/\s+/)[0]):'Your friend')+
         ' books a Deep clean with this — you both save $5.'));
   var quoteText=$('#genQuoteText').value.trim();
@@ -2891,20 +2958,17 @@ $('#genQuote').addEventListener('click',function(){setGenMode('quote')});
   $(sel).addEventListener('input',renderGenCode);
 });
 $('#codeText').addEventListener('click',function(e){
+  if(!genNamesReady()){e.preventDefault();return}
   if(genMode==='quote'&&!$('#genQuoteText').value.trim()){
     e.preventDefault();toast('Write your quote first');$('#genQuoteText').focus();
   }
 });
 $('#codeCopy').addEventListener('click',function(){
+  if(!genNamesReady())return;
   copyText(genCode(),'Code copied ✓');buzz();
 });
 $('#codeBook').addEventListener('click',function(){
-  if(!nameCode($('#genYou').value)){
-    toast('Add your name first');$('#genYou').focus();return;
-  }
-  if(genMode==='referral'&&!nameCode($('#genFriend').value)){
-    toast('Add your friend\'s name first');$('#genFriend').focus();return;
-  }
+  if(!genNamesReady())return;
   selectService(SERVICES[1]);
   applyCode(genCode());
   go('book');
@@ -2913,16 +2977,20 @@ $('#codeBook').addEventListener('click',function(){
 renderGenCode();
 
 function applyCode(raw){
-  var code=(raw||'').trim().toUpperCase().replace(/\s+/g,'');
+  var code=normalizeRewardCode(raw);
   var msg=$('#codeMsg');
   $('#codeInput').value=code;
-  if(!/^[A-Z]{2,}-[A-Z]{2,}$/.test(code)){
+  if(!isValidRewardCode(code)){
     state.code='';
-    msg.className='codeMsg';
-    msg.textContent='That doesn\'t look like a code — they look like JAKE-SAM or QUOTE-JAKE.';
+    msg.className='codeMsg bad';
+    msg.textContent=!code
+      ?'Enter a code first — or skip it, no code needed to book.'
+      :(/^[A-Z]+-[A-Z]+$/.test(code)
+        ?'✕ That code isn\'t valid — real codes end with a check code, like JAKE-SAM-XXX. Make yours in Rewards above and paste the whole thing.'
+        :'✕ That code isn\'t valid — the check code at the end doesn\'t match. Copy the whole code exactly as it was made in Rewards (like JAKE-SAM-XXX), or clear it to book without one.');
     var row=$('.codeRow');row.classList.add('shake');buzz([30,40,30]);
     setTimeout(function(){row.classList.remove('shake')},500);
-    if(currentStep===3)renderSummary();
+    if(currentStep===3&&!submitting)renderSummary();else updateFallbackLinks();
     return false;
   }
   state.code=code;
@@ -2945,6 +3013,15 @@ function applyCode(raw){
 $('#codeApply').addEventListener('click',function(){applyCode($('#codeInput').value)});
 $('#codeInput').addEventListener('keydown',function(e){
   if(e.key==='Enter'){e.preventDefault();applyCode(e.target.value);e.target.blur()}
+});
+/* Editing an applied code drops the discount right away — the total must
+   never keep a $5 the box no longer shows a valid code for. */
+$('#codeInput').addEventListener('input',function(e){
+  if(state.code&&normalizeRewardCode(e.target.value)!==state.code){
+    state.code='';
+    var msg=$('#codeMsg');msg.className='codeMsg';msg.textContent='';
+    if(currentStep===3&&!submitting)renderSummary();else updateFallbackLinks();
+  }
 });
 
 /* hold-to-book -> sends the booking -> Stockton gets notified -> modal */
