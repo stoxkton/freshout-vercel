@@ -65,7 +65,8 @@ input,textarea{-webkit-touch-callout:default;-webkit-user-select:text;user-selec
 ::selection{background:transparent}
 input::selection,textarea::selection{background:rgba(217,154,78,.45)}
 img{-webkit-user-drag:none}
-html{scroll-behavior:auto;background:var(--bg);overflow-anchor:none;overscroll-behavior:none;transition:background-color .4s ease}
+html{scroll-behavior:auto;background:var(--bg);overflow-anchor:none;overscroll-behavior:none;transition:background-color .4s ease;
+  scroll-padding-top:104px;scroll-padding-bottom:calc(160px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 html.locked,body.locked{overflow:hidden}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;overflow-x:hidden;overflow-anchor:none;overscroll-behavior:none;transition:background-color .4s ease,color .4s ease;
@@ -577,17 +578,19 @@ body.bars-hidden .navInner{opacity:0;pointer-events:none;
 .fieldCard{margin-top:14px}
 .fieldCard h3{font-size:26px}
 .fieldCard p{color:var(--dim);font-weight:600;margin:6px 0 0;line-height:1.45;transition:color .3s}
-.field{margin-top:16px}
+.field{margin-top:16px;scroll-margin-top:104px;scroll-margin-bottom:calc(160px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.fieldCard,.codeRow{scroll-margin-top:104px;scroll-margin-bottom:calc(160px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .field label{display:block;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:7px;transition:color .3s}
-.field input{width:100%;font:inherit;font-size:17px;font-weight:700;color:var(--ink);background:var(--bg);
+.field input,.field textarea{width:100%;font:inherit;font-size:17px;font-weight:700;color:var(--ink);background:var(--bg);
   border:2px solid var(--line);border-radius:16px;padding:15px 16px;outline:none;
   transition:border-color .3s,background-color .3s,transform .3s var(--spring),box-shadow .3s}
-.field input::placeholder{color:var(--dim);font-weight:600}
-.field input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(168,90,36,.16);transform:scale(1.01)}
-.field.bad input{border-color:var(--clay);box-shadow:0 0 0 4px rgba(176,74,50,.16)}
+.field input::placeholder,.field textarea::placeholder{color:var(--dim);font-weight:600}
+.field input:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(168,90,36,.16);transform:scale(1.01)}
+.field.bad input,.field.bad textarea{border-color:var(--clay);box-shadow:0 0 0 4px rgba(176,74,50,.16)}
 .field.shake,.codeRow.shake{animation:fieldShake .45s var(--ease)}
-#genFriendField{max-height:130px;opacity:1;overflow:hidden;transition:max-height .5s var(--ease),opacity .35s ease,margin .5s var(--ease)}
-#genFriendField.collapsed{max-height:0;opacity:0;margin-top:0;pointer-events:none}
+#genFriendField,#genQuoteField{max-height:190px;opacity:1;overflow:hidden;transition:max-height .5s var(--ease),opacity .35s ease,margin .5s var(--ease)}
+#genFriendField.collapsed,#genQuoteField.collapsed{max-height:0;opacity:0;margin-top:0;pointer-events:none}
+.field textarea{display:block;font:inherit;font-size:17px;font-weight:600;line-height:1.45;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:15px 16px;outline:none;resize:none;min-height:96px;transition:border-color .3s,background-color .3s,box-shadow .3s}
 @keyframes fieldShake{20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}90%{transform:translateX(2px)}}
 .bookNote{text-align:center;color:var(--dim);font-weight:600;font-size:13.5px;line-height:1.5;margin:12px 6px 0;transition:color .3s}
 .bookNote b{color:var(--accent);transition:color .3s}
@@ -620,6 +623,7 @@ body.bars-hidden .navInner{opacity:0;pointer-events:none;
 .codeCard{margin-top:20px;border-radius:22px;padding:26px 18px;text-align:center;color:var(--cream);
   background:linear-gradient(135deg,var(--brown),#5a3a20);border:1px dashed rgba(255,248,236,.45);
   box-shadow:0 20px 40px rgba(51,36,26,.32);overflow:hidden}
+.exampleBadge{display:inline-block;padding:5px 12px;margin-bottom:10px;border-radius:999px;border:1px solid var(--amber-soft);color:var(--amber-soft);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:11px}
 .codeCard small{display:block;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:11px;color:var(--amber-soft)}
 .codeCard .code{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(34px,9vw,52px);letter-spacing:.06em;
   margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -645,7 +649,7 @@ body.bars-hidden .navInner{opacity:0;pointer-events:none;
   background:var(--panel2);color:var(--accent);transition:transform .45s var(--spring),background-color .3s,color .3s}
 .payCard .ic svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .payCard b{display:block;font-size:16px;margin-top:11px;white-space:nowrap}
-.payCard small{display:block;color:var(--dim);font-weight:700;font-size:12.5px;margin-top:3px;white-space:nowrap;transition:color .3s}
+.payCard small{display:block;color:var(--dim);font-weight:700;font-size:12.5px;margin-top:3px;line-height:1.3;transition:color .3s}
 .payCard .check{position:absolute;top:9px;right:9px;width:26px;height:26px;border-radius:50%;background:var(--accent);
   color:var(--cream);display:grid;place-items:center;font-weight:800;font-size:14px;transform:scale(0);
   transition:transform .4s var(--spring)}
@@ -794,7 +798,7 @@ footer{padding:64px 0 30px;text-align:center;color:var(--dim);font-weight:600}
     <div class="kicker">Pick your level</div>
     <h2 class="big">Four ways<br>to get <em>fresh</em></h2>
     <div class="acc" id="serviceAcc"></div>
-    <p class="dragHint">TAP A PANEL · LONG-PRESS FOR MORE</p>
+    <p class="dragHint">TAP A PANEL · LONG-PRESS FOR ACTIONS</p>
   </section>
 
   <section class="wrap reveal">
@@ -883,10 +887,15 @@ footer{padding:64px 0 30px;text-align:center;color:var(--dim);font-weight:600}
         <label for="genFriend">Your friend's name</label>
         <input id="genFriend" type="text" autocapitalize="words" placeholder="e.g. Sam" maxlength="24">
       </div>
+      <div class="field collapsed" id="genQuoteField">
+        <label for="genQuoteText">Your quote</label>
+        <textarea id="genQuoteText" rows="3" maxlength="240" placeholder="e.g. My Dunks came back looking brand new — best clean I've had."></textarea>
+      </div>
       <div class="codeCard" id="codeCard">
-        <small id="codeCardLbl">Your referral code</small>
+        <span class="exampleBadge" id="codeExampleBadge">Example</span>
+        <small id="codeCardLbl">Example referral code</small>
         <div class="code" id="codeOut">JAKE-SAM</div>
-        <p id="codeCardSub">Sam books a Deep clean with this — you both save $5.</p>
+        <p id="codeCardSub">Example only — type both names above to make your real code.</p>
       </div>
       <div class="codeActions">
         <button id="codeCopy">Copy code</button>
@@ -953,8 +962,8 @@ footer{padding:64px 0 30px;text-align:center;color:var(--dim);font-weight:600}
 
   <section class="wrap reveal">
     <div class="kicker">Ways to pay</div>
-    <h2 class="big">Pay at <em>pickup</em></h2>
-    <p class="lede">See them fresh first, then pay however's easiest — or Venmo right away. Tap to pick yours.</p>
+    <h2 class="big">Pay your <em>way</em></h2>
+    <p class="lede">Two choices: <b>pay at pickup</b> with Cash, Venmo, or Apple Pay once you've seen them fresh — or <b>Venmo now</b> when you book. Tap to pick yours.</p>
     <div class="payGrid" data-paygrid>
       <button class="payCard sel" data-pay="Cash" aria-pressed="true">
         <span class="check">✓</span>
@@ -964,7 +973,7 @@ footer{padding:64px 0 30px;text-align:center;color:var(--dim);font-weight:600}
       <button class="payCard" data-pay="Venmo" aria-pressed="false">
         <span class="check">✓</span>
         <span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4l7 16 7-16"/></svg></span>
-        <b>Venmo</b><small>At pickup</small>
+        <b>Venmo</b><small>Now or at pickup</small>
       </button>
       <button class="payCard" data-pay="Apple Pay" aria-pressed="false">
         <span class="check">✓</span>
@@ -1028,6 +1037,7 @@ footer{padding:64px 0 30px;text-align:center;color:var(--dim);font-weight:600}
         </div>
       </div>
       <p class="restNote"><b>Sundays I rest</b><span>Closed for drop-offs — back at it Monday.</span></p>
+      <p class="restNote"><b>Drop-off</b><span>American Fork area — halfway meetup if needed. Exact address after you book. All times Utah time.</span></p>
       <div class="quickRow" id="quickRow">
         <button class="quickBtn" data-jump="today">Today</button>
         <button class="quickBtn" data-jump="tomorrow">Tomorrow</button>
@@ -1044,7 +1054,7 @@ footer{padding:64px 0 30px;text-align:center;color:var(--dim);font-weight:600}
       <div class="timeHead"><b>Drop-off time</b><span id="spotsLbl"></span></div>
       <div id="slotGroups"></div>
       <div class="pickSummary" id="pickSummary">
-        <div><b id="pickWhen"></b><small>Drop-off · pay at pickup</small></div>
+        <div><b id="pickWhen"></b><small>Drop-off · Utah time</small></div>
         <div class="ready"><b id="pickReady"></b><small>ready to wear</small></div>
       </div>
       <button class="nextBtn" id="toStep3">Review →</button>
@@ -1053,6 +1063,11 @@ footer{padding:64px 0 30px;text-align:center;color:var(--dim);font-weight:600}
 
     <div id="step3" hidden>
       <div class="glass" id="summaryCard"></div>
+      <div class="glass fieldCard">
+        <h3>Drop-off &amp; changes</h3>
+        <p><b>Drop-off:</b> American Fork area — halfway meetup if needed. Stockton will text you the exact address after you book.</p>
+        <p><b>Need to cancel or reschedule?</b> Text Stockton at 385-576-2000 as soon as you can so he can open the spot back up.</p>
+      </div>
       <div class="glass fieldCard">
         <h3>Who's dropping off?</h3>
         <p>Your name and number, so Stockton knows whose pair it is and can text you when they're ready.</p>
@@ -1076,7 +1091,7 @@ footer{padding:64px 0 30px;text-align:center;color:var(--dim);font-weight:600}
       </div>
       <div class="glass fieldCard">
         <h3>How you'll pay</h3>
-        <p>At pickup, once you've seen them fresh — Venmo can go right away too.</p>
+        <p>Pick one: <b>pay at pickup</b> (Cash, Venmo, or Apple Pay) after you see them fresh — or choose Venmo to <b>pay now</b>.</p>
         <div class="payGrid" data-paygrid style="margin-top:18px">
           <button class="payCard sel" data-pay="Cash" aria-pressed="true">
             <span class="check">✓</span>
@@ -1086,7 +1101,7 @@ footer{padding:64px 0 30px;text-align:center;color:var(--dim);font-weight:600}
           <button class="payCard" data-pay="Venmo" aria-pressed="false">
             <span class="check">✓</span>
             <span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4l7 16 7-16"/></svg></span>
-            <b>Venmo</b><small>At pickup</small>
+            <b>Venmo</b><small>Now or at pickup</small>
           </button>
           <button class="payCard" data-pay="Apple Pay" aria-pressed="false">
             <span class="check">✓</span>
@@ -1138,14 +1153,14 @@ footer{padding:64px 0 30px;text-align:center;color:var(--dim);font-weight:600}
 <div class="sheet venmoSheet" id="venmoSheet" role="dialog" aria-label="Pay Stockton on Venmo" inert>
   <div class="grab"></div>
   <div class="venmoBadge" aria-hidden="true">V</div>
-  <h3>Venmo right away?</h3>
-  <p>Send it now, or pay at pickup — either way, Venmo's your pick. Tap the username to copy it.</p>
+  <h3>Venmo: now or at pickup?</h3>
+  <p>Two choices: pay now with the button below, or pay at pickup instead. Tap the username to copy it.</p>
   <button class="venmoUser" id="venmoUser" aria-label="Copy Venmo username @stocktoncardon">@stocktoncardon</button>
   <span class="venmoAmt" id="venmoAmt"></span>
   <a class="dmLink" id="venmoPayNow" href="https://venmo.com/stocktoncardon?txn=pay&amp;note=SLKC" target="_blank" rel="noopener">Pay on Venmo →</a>
   <div class="venmoActions">
     <button id="venmoCopy">Copy username</button>
-    <button id="venmoLater">Pay at pickup</button>
+    <button id="venmoLater">Pay at pickup instead</button>
   </div>
 </div>
 
@@ -1261,6 +1276,7 @@ function resetBars(y,lockMs){
 function barsOnScroll(y){
   var maxY=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
   y=Math.max(0,Math.min(y,maxY));
+  if(currentView==='book'){barAnchorY=y;setBars(false);return} /* bars never auto-hide during booking */
   if(navPress||overlayOpen()||Date.now()<barLockUntil){barAnchorY=y;return}
   if(y<=10){barAnchorY=y;setBars(false);return}
   if(document.activeElement===$('#searchInput')){barAnchorY=y;setBars(false);return}
@@ -2157,7 +2173,9 @@ document.addEventListener('click',function(e){
 [['How long does it take?','Most pairs are done in 2–4 hours. Rush gets you to the front of the line.'],
  ['What shoes do you clean?','Sneakers, runners, cleats, canvas, suede, knit — if you wear it on your feet, bring it.'],
  ['Will stains fully come out?','Almost always. Deep-set stains get Elite-level stain work, and we will tell you straight if something is permanent.'],
- ['How do I pay?','Pay at pickup with cash, Venmo (@stocktoncardon), or Apple Pay — or Venmo right away when you book.'],
+ ['How do I pay?','Two choices: pay at pickup with cash, Venmo (@stocktoncardon), or Apple Pay once you have seen them fresh — or Venmo now when you book.'],
+ ['Where do I drop off?','American Fork area — halfway meetup if needed. Stockton texts you the exact address after you book.'],
+ ['What if I need to cancel?','Text Stockton at 385-576-2000 as soon as you can to cancel or reschedule, so he can open the spot back up.'],
  ['What is Monthly?','One Deep clean every month for $20, so your rotation never falls off.']]
 .forEach(function(f){
   var d=document.createElement('div');d.className='faq';
@@ -2317,7 +2335,34 @@ var DOW_S=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 var DOW_L=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 var MON_S=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 var MON_L=['January','February','March','April','May','June','July','August','September','October','November','December'];
-function dateAt(offset){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+offset);return d}
+/* Booking dates/times are pinned to Utah time (America/Denver), so a
+   traveling customer's phone timezone can't shift the day or make a
+   slot look past/open at the wrong hour. dateAt returns a local Date
+   at noon whose calendar fields are the Denver date + offset. */
+var denverDateFmt=null,denverTimeFmt=null;
+try{
+  denverDateFmt=new Intl.DateTimeFormat('en-US',{timeZone:'America/Denver',year:'numeric',month:'numeric',day:'numeric'});
+  denverTimeFmt=new Intl.DateTimeFormat('en-US',{timeZone:'America/Denver',hour:'numeric',minute:'numeric',hourCycle:'h23'});
+}catch(e){}
+function denverParts(fmt){
+  var out={};
+  fmt.formatToParts(new Date()).forEach(function(p){out[p.type]=+p.value});
+  return out;
+}
+function dateAt(offset){
+  if(denverDateFmt){
+    var t=denverParts(denverDateFmt);
+    return new Date(t.year,t.month-1,t.day+offset,12,0,0,0);
+  }
+  var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+offset);return d;
+}
+function denverNowMins(){
+  if(denverTimeFmt){
+    var t=denverParts(denverTimeFmt);
+    return (t.hour%24)*60+t.minute;
+  }
+  var now=new Date();return now.getHours()*60+now.getMinutes();
+}
 /* Sundays are Stockton's rest day — never bookable. Anything that would
    land on a Sunday (today, tomorrow, next week, a stray tap) moves to Monday. */
 function isSunday(offset){return dateAt(offset).getDay()===0}
@@ -2338,7 +2383,7 @@ function slotState(offset,idx){
   if(isSunday(offset))return 'closed';
   var mins=SLOT_MINS[idx];
   if(offset===0){
-    var now=new Date(),nowMins=now.getHours()*60+now.getMinutes();
+    var nowMins=denverNowMins(); /* Utah time, not the phone's timezone */
     if(mins<=nowMins+45)return 'past';
   }
   var d=dateAt(offset);
@@ -2561,7 +2606,7 @@ function selectSlot(idx){
   renderPickSummary(true);
 }
 $('#rangeLbl').textContent=MON_S[dateAt(0).getMonth()]+' '+dateAt(0).getDate()+' – '+
-  MON_S[dateAt(DAYS_AHEAD-1).getMonth()]+' '+dateAt(DAYS_AHEAD-1).getDate()+' · swipe through dates';
+  MON_S[dateAt(DAYS_AHEAD-1).getMonth()]+' '+dateAt(DAYS_AHEAD-1).getDate()+' · Utah time · swipe through dates';
 markSelectedDate();setMonthLabel(state.dateOffset,false);
 renderSlots();renderPickSummary(false);
 function syncPicker(){scrollStripTo(state.dateOffset,false);setMonthLabel(state.dateOffset,false)}
@@ -2613,8 +2658,8 @@ function renderSummary(){
   var readyMins=SLOT_MINS[state.slotIdx];
   rows+='<div class="summaryLine"><span>Drop-off</span><b style="text-align:right">'+state.day+'<br>'+state.time+'</b></div>'+
     '<div class="summaryLine"><span>Ready</span><b>'+fmtTime(readyMins+120)+'–'+fmtTime(readyMins+240)+' same day</b></div>'+
-    '<div class="summaryLine"><span>Paying with</span><b>'+(state.pay==='Venmo'?'Venmo · @stocktoncardon':(state.pay||'Cash')+' · at pickup')+'</b></div>'+
-    '<div class="summaryLine" style="border:0"><span>Total at pickup</span><b style="font-family:\'DM Serif Display\',Georgia,serif;font-size:30px;color:var(--accent)">'+money(total())+'</b></div>';
+    '<div class="summaryLine"><span>Paying with</span><b style="text-align:right">'+(state.pay==='Venmo'?'Venmo @stocktoncardon<br>now or at pickup':(state.pay||'Cash')+' · at pickup')+'</b></div>'+
+    '<div class="summaryLine" style="border:0"><span>'+(state.pay==='Venmo'?'Total':'Total at pickup')+'</span><b style="font-family:\'DM Serif Display\',Georgia,serif;font-size:30px;color:var(--accent)">'+money(total())+'</b></div>';
   $('#summaryCard').innerHTML=rows;
   updateFallbackLinks();
   resetHold();
@@ -2635,8 +2680,8 @@ function bookingText(){
   return 'Hey Stockton! I want to book a '+state.service.name+' clean ('+money(state.service.price)+')'+
     (extras?' + '+extras:'')+
     ((state.code&&discount()>0)?'. Reward code '+state.code+' (−$5)':'')+
-    '. Drop-off: '+state.day+' at '+state.time+
-    '. Total: '+money(total())+' at pickup, paying with '+(state.pay||'Cash')+'.'+who;
+    '. Drop-off: '+state.day+' at '+state.time+' (Utah time)'+
+    '. Total: '+money(total())+(state.pay==='Venmo'?', paying with Venmo (now or at pickup)':' at pickup, paying with '+(state.pay||'Cash'))+'.'+who;
 }
 function copyText(txt,msg,quiet){
   msg=msg||'Booking text copied ✓';
@@ -2743,7 +2788,7 @@ function refreshVenmo(){
   var amt=total();
   $('#venmoAmt').textContent=state.service.name+' clean · '+money(amt)+' total';
   var pay=$('#venmoPayNow');
-  pay.href=venmoPayUrl();pay.textContent='Pay '+money(amt)+' on Venmo →';
+  pay.href=venmoPayUrl();pay.textContent='Pay '+money(amt)+' now on Venmo →';
   var mp=$('#modalVenmoPay');
   mp.href=venmoPayUrl();mp.textContent='Pay '+money(amt)+' now →';
 }
@@ -2813,13 +2858,18 @@ function renderGenCode(){
       return '<span style="animation-delay:'+(i*35)+'ms">'+ch+'</span>';
     }).join('');
   }
-  $('#codeCardLbl').textContent=genMode==='quote'?'Your quote code':'Your referral code';
-  $('#codeCardSub').textContent=genMode==='quote'
-    ?'Use it on your next Deep clean — $25 → $20.'
-    :((friend?($('#genFriend').value.trim().split(/\s+/)[0]):'Your friend')+
-      ' books a Deep clean with this — you both save $5.');
+  var isExample=!you||(genMode==='referral'&&!friend);
+  $('#codeExampleBadge').hidden=!isExample;
+  $('#codeCardLbl').textContent=(isExample?'Example ':'Your ')+(genMode==='quote'?'quote code':'referral code');
+  $('#codeCardSub').textContent=isExample
+    ?'Example only — type '+(genMode==='quote'?'your name':'both names')+' above to make your real code.'
+    :(genMode==='quote'
+      ?'Use it on your next Deep clean — $25 → $20.'
+      :((friend?($('#genFriend').value.trim().split(/\s+/)[0]):'Your friend')+
+        ' books a Deep clean with this — you both save $5.'));
+  var quoteText=$('#genQuoteText').value.trim();
   var msg=genMode==='quote'
-    ?'Hey Stockton! Here\'s my quote for SLKC Shoe Cleaning — my code is '+code+' for $5 off my next Deep clean.'
+    ?'Hey Stockton! Here\'s my quote for SLKC Shoe Cleaning'+(quoteText?': \u201c'+quoteText+'\u201d':'')+' — my code is '+code+' for $5 off my next Deep clean.'
     :'Hey Stockton! I\'m sending '+(friend?$('#genFriend').value.trim().split(/\s+/)[0]:'my friend')+
       ' your way — our referral code is '+code+'. $5 off for both of us on a Deep clean.';
   $('#codeText').href='sms:'+BIZ_PHONE_TEL+'?&body='+encodeURIComponent(msg);
@@ -2831,13 +2881,19 @@ function setGenMode(mode){
   $('#genReferral').setAttribute('aria-pressed',mode==='referral'?'true':'false');
   $('#genQuote').setAttribute('aria-pressed',mode==='quote'?'true':'false');
   $('#genFriendField').classList.toggle('collapsed',mode==='quote');
+  $('#genQuoteField').classList.toggle('collapsed',mode!=='quote');
   $('#genYouLbl').textContent=mode==='quote'?'Your name':'Your name (you\'re sending them)';
   lastGenCode='';renderGenCode();
 }
 $('#genReferral').addEventListener('click',function(){setGenMode('referral')});
 $('#genQuote').addEventListener('click',function(){setGenMode('quote')});
-['#genYou','#genFriend'].forEach(function(sel){
+['#genYou','#genFriend','#genQuoteText'].forEach(function(sel){
   $(sel).addEventListener('input',renderGenCode);
+});
+$('#codeText').addEventListener('click',function(e){
+  if(genMode==='quote'&&!$('#genQuoteText').value.trim()){
+    e.preventDefault();toast('Write your quote first');$('#genQuoteText').focus();
+  }
 });
 $('#codeCopy').addEventListener('click',function(){
   copyText(genCode(),'Code copied ✓');buzz();
@@ -2967,7 +3023,7 @@ function confirmBooking(){
     ((state.code&&discount()>0)?'Reward code '+state.code+' (−$5)\n':'')+
     'Drop-off: '+state.day+' at '+state.time+'\n'+
     'Ready: '+fmtTime(readyMins+120)+'–'+fmtTime(readyMins+240)+' same day\n'+
-    'Total: '+money(total())+' at pickup · '+(state.pay||'Cash')+'\n'+
+    'Total: '+money(total())+(state.pay==='Venmo'?' · Venmo (now or at pickup)':' at pickup · '+(state.pay||'Cash'))+'\n'+
     'Ref '+bookRef;
   bookingSubmit(note,function(ok,msg){
     if(ok)bookingSucceeded();
@@ -3019,13 +3075,13 @@ function bookingSucceeded(){
   $('#holdLbl').textContent='Booked ✓';
   var fb=$('#bookFallback');fb.classList.remove('show');fb.hidden=true;
   updateFallbackLinks();
-  var detail=state.service.name+' clean · '+state.day+' at '+state.time+' · '+money(total())+
-    ' at pickup ('+(state.pay||'Cash')+') · Ref '+bookRef+'. ';
+  var detail=state.service.name+' clean · '+state.day+' at '+state.time+' (Utah time) · '+money(total())+
+    (state.pay==='Venmo'?' · Venmo (now or at pickup)':' at pickup ('+(state.pay||'Cash')+')')+' · Ref '+bookRef+'. ';
   refreshVenmo();
   $('#modalVenmo').hidden=state.pay!=='Venmo';
   setTimeout(function(){
     $('#modalSummary').textContent='Stockton just got notified — no DM needed. '+detail+
-      'He\'ll text '+custPhone()+' when they\'re ready. Want it in his texts too? Tap Text below.';
+      'He\'ll text '+custPhone()+' the exact drop-off address (American Fork area, halfway meetup if needed) and again when they\'re ready. Need to cancel or reschedule? Text him as soon as you can. Want it in his texts too? Tap Text below.';
     barAnchorY=window.scrollY;
     document.documentElement.classList.add('locked');document.body.classList.add('locked');
     clearPullState($('.modalCard'));
