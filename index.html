@@ -360,6 +360,17 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .dateCard.sel .dow,.dateCard.sel .mon{color:rgba(255,248,236,.82)}
 .dateCard.sel .open{color:var(--amber-soft)}
 .dateCard.sel .todayDot{background:var(--cream);box-shadow:0 0 0 3px rgba(255,248,236,.3)}
+.dateCard.rest{background:var(--panel2);border-style:dashed;color:var(--dim);box-shadow:none;cursor:default}
+.dateCard.rest:active{transform:none}
+.dateCard.rest .num{color:var(--dim)}
+.dateCard.rest .open{color:var(--dim);font-style:italic}
+.restNote{display:flex;align-items:center;gap:9px;margin:14px 0 0;padding:11px 15px;border-radius:16px;
+  background:var(--panel2);border:1px dashed var(--line);color:var(--dim);font-weight:600;font-size:14.5px;line-height:1.4;
+  transition:background-color .35s,border-color .35s,color .3s}
+.restNote b{color:var(--accent);font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:17px;white-space:nowrap;transition:color .3s}
+.slotRest{margin-top:18px;border-radius:20px;padding:20px;background:var(--panel2);border:1px dashed var(--line);text-align:center;transition:background-color .35s,border-color .35s}
+.slotRest b{display:block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:26px;color:var(--accent)}
+.slotRest span{display:block;color:var(--dim);font-weight:600;margin-top:5px}
 .calWrap{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .55s var(--ease),opacity .4s ease}
 .calWrap.open{grid-template-rows:1fr;opacity:1}
 .calInner{overflow:hidden;min-height:0}
@@ -372,6 +383,9 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .calDay.today{border-color:var(--amber)}
 .calDay.sel{background:var(--accent);color:var(--cream);transform:scale(1.07);box-shadow:0 10px 22px rgba(124,63,22,.32)}
 .calDay.sel small{color:rgba(255,248,236,.85)}
+.calDay.rest{background:transparent;border:1px dashed var(--line);color:var(--dim);cursor:default}
+.calDay.rest:active{transform:none}
+.calDay.rest small{font-style:italic}
 .calBlank{aspect-ratio:1}
 .selDateLine{font-weight:800;font-size:17px;margin:14px 0 0;transition:opacity .22s ease,transform .22s ease}
 .selDateLine em{font-style:normal;color:var(--accent)}
@@ -609,6 +623,40 @@ body.bars-hidden .navInner{opacity:0;pointer-events:none;
 .payCard.sel .ic{background:var(--accent);color:var(--cream);transform:scale(1.08) rotate(-5deg)}
 .payCard.sel .check{transform:scale(1)}
 @media(max-width:380px){.payCard b{font-size:15px}.payGrid{gap:9px}}
+/* venmo pop-up sheet + confirmation block */
+.venmoSheet{text-align:center}
+.venmoBadge{width:64px;height:64px;margin:2px auto 14px;border-radius:50%;background:#008cff;color:#fff;
+  display:grid;place-items:center;font-size:34px;font-weight:800;font-style:italic;line-height:1;
+  box-shadow:0 14px 30px rgba(0,140,255,.34)}
+.venmoSheet.open .venmoBadge{animation:venmoPop .55s var(--spring) both}
+.venmoSheet p{color:var(--dim);font-weight:600;line-height:1.5;margin:8px auto 0;max-width:400px;transition:color .3s}
+.venmoUser{display:block;width:100%;font-family:"DM Serif Display",Georgia,serif;
+  font-size:clamp(34px,9.5vw,48px);line-height:1.1;color:var(--ink);margin-top:16px;padding:6px 4px;
+  overflow-wrap:anywhere;transition:transform .35s var(--spring),color .3s}
+.venmoUser:active{transform:scale(.96);color:var(--accent)}
+.venmoSheet.open .venmoUser{animation:venmoPop .55s var(--spring) .07s both}
+@keyframes venmoPop{from{opacity:0;transform:translateY(16px) scale(.92)}}
+.venmoAmt{display:inline-block;margin-top:10px;padding:8px 16px;border-radius:999px;
+  background:var(--panel2);border:1px solid var(--line);font-weight:800;font-size:15px;
+  transition:background-color .35s,border-color .35s}
+.venmoActions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.venmoActions button{border-radius:999px;padding:16px 8px;font-weight:800;font-size:16px;
+  border:1px solid var(--line);background:var(--panel);color:var(--ink);
+  transition:transform .35s var(--spring),background-color .3s,border-color .3s,color .3s}
+.venmoActions button:active{transform:scale(.95);background:var(--active)}
+.modalVenmo{margin-top:16px;padding:18px;border-radius:20px;background:var(--panel2);
+  border:1px solid var(--line);transition:background-color .35s,border-color .35s}
+.modalVenmoTop{display:flex;align-items:center;gap:13px;text-align:left}
+.modalVenmoTop .venmoBadge{width:48px;height:48px;margin:0;flex:none;font-size:26px}
+.modalVenmoTop small{display:block;color:var(--dim);font-weight:800;letter-spacing:.1em;
+  text-transform:uppercase;font-size:11px;transition:color .3s}
+.modalVenmoTop b{display:block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;
+  font-size:clamp(24px,6.5vw,30px);line-height:1.15;overflow-wrap:anywhere}
+.modalVenmo .venmoActions{margin-top:14px}
+.modalVenmo .venmoActions a{display:block;text-decoration:none;border-radius:999px;padding:16px 8px;
+  font-weight:800;font-size:16px;background:var(--accent);color:var(--cream);
+  box-shadow:0 14px 30px rgba(124,63,22,.3);transition:transform .35s var(--spring),background-color .3s}
+.modalVenmo .venmoActions a:active{transform:scale(.95)}
 /* apply code in booking */
 .codeRow{display:flex;gap:10px;margin-top:14px}
 .codeRow input{flex:1;min-width:0;font:inherit;font-size:17px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
@@ -876,7 +924,7 @@ footer .logo{font-size:32px;color:var(--ink)}
   <section class="wrap reveal">
     <div class="kicker">Ways to pay</div>
     <h2 class="big">Pay at <em>pickup</em></h2>
-    <p class="lede">Nothing up front. See them fresh first, then pay however's easiest — tap to pick yours.</p>
+    <p class="lede">See them fresh first, then pay however's easiest — or Venmo right away. Tap to pick yours.</p>
     <div class="payGrid" data-paygrid>
       <button class="payCard sel" data-pay="Cash" aria-pressed="true">
         <span class="check">✓</span>
@@ -949,6 +997,7 @@ footer .logo{font-size:32px;color:var(--ink)}
           <button id="stripNext" aria-label="Later dates">›</button>
         </div>
       </div>
+      <p class="restNote"><b>Sundays I rest</b><span>Closed for drop-offs — back at it Monday.</span></p>
       <div class="quickRow" id="quickRow">
         <button class="quickBtn" data-jump="today">Today</button>
         <button class="quickBtn" data-jump="tomorrow">Tomorrow</button>
@@ -997,7 +1046,7 @@ footer .logo{font-size:32px;color:var(--ink)}
       </div>
       <div class="glass fieldCard">
         <h3>How you'll pay</h3>
-        <p>At pickup, once you've seen them fresh.</p>
+        <p>At pickup, once you've seen them fresh — Venmo can go right away too.</p>
         <div class="payGrid" data-paygrid style="margin-top:18px">
           <button class="payCard sel" data-pay="Cash" aria-pressed="true">
             <span class="check">✓</span>
@@ -1055,6 +1104,21 @@ footer .logo{font-size:32px;color:var(--ink)}
   <button class="opt" id="sheetClose" style="justify-content:center;color:var(--dim)">Cancel</button>
 </div>
 
+<!-- venmo pop-up -->
+<div class="sheet venmoSheet" id="venmoSheet" role="dialog" aria-label="Pay Stockton on Venmo" inert>
+  <div class="grab"></div>
+  <div class="venmoBadge" aria-hidden="true">V</div>
+  <h3>Venmo right away?</h3>
+  <p>Send it now, or pay at pickup — either way, Venmo's your pick. Tap the username to copy it.</p>
+  <button class="venmoUser" id="venmoUser" aria-label="Copy Venmo username @stocktoncardon">@stocktoncardon</button>
+  <span class="venmoAmt" id="venmoAmt"></span>
+  <a class="dmLink" id="venmoPayNow" href="https://venmo.com/stocktoncardon?txn=pay&amp;note=FreshOut" target="_blank" rel="noopener">Pay on Venmo →</a>
+  <div class="venmoActions">
+    <button id="venmoCopy">Copy username</button>
+    <button id="venmoLater">Pay at pickup</button>
+  </div>
+</div>
+
 <!-- context menu -->
 <div id="ctx" role="menu" inert>
   <button id="ctxBook">Book this clean <span>→</span></button>
@@ -1068,6 +1132,16 @@ footer .logo{font-size:32px;color:var(--ink)}
     <div class="bigCheck">✓</div>
     <h3 style="font-size:42px">You're booked</h3>
     <p id="modalSummary" style="color:var(--dim);font-weight:700;line-height:1.55"></p>
+    <div class="modalVenmo" id="modalVenmo" hidden>
+      <div class="modalVenmoTop">
+        <span class="venmoBadge" aria-hidden="true">V</span>
+        <span><small>Paying with Venmo</small><b>@stocktoncardon</b></span>
+      </div>
+      <div class="venmoActions">
+        <a id="modalVenmoPay" href="https://venmo.com/stocktoncardon?txn=pay&amp;note=FreshOut" target="_blank" rel="noopener">Pay now →</a>
+        <button id="modalVenmoCopy">Copy username</button>
+      </div>
+    </div>
     <div class="modalContact">
       <a href="tel:+13855762000" data-longcopy="385-576-2000" aria-label="Call Stockton at 385-576-2000"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>Call</a>
       <a id="modalSms" href="sms:+13855762000" data-longcopy="385-576-2000" aria-label="Text Stockton at 385-576-2000"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg>Text</a>
@@ -1127,7 +1201,8 @@ var currentView='home';
    reaching the top brings both back */
 var barsHidden=false,barAnchorY=window.scrollY,barLockUntil=0,barCooldownUntil=0,barRecheck=null;
 function overlayOpen(){
-  return $('#sheet').classList.contains('open')||$('#modal').classList.contains('open');
+  return $('#sheet').classList.contains('open')||$('#modal').classList.contains('open')||
+    $('#venmoSheet').classList.contains('open');
 }
 function closeSearch(){
   $('#searchWrap').classList.remove('open');
@@ -1342,7 +1417,7 @@ $('#menuBtn').addEventListener('click',function(e){
 document.addEventListener('click',function(e){if(!e.target.closest('#menu'))closeMenu()});
 document.addEventListener('keydown',function(e){
   if(e.key!=='Escape')return;
-  closeMenu();closeSheet();closeModal();closeCtx();
+  closeMenu();closeSheet();closeModal();closeVenmo();closeCtx();
   $$('.tip.show').forEach(function(t){t.classList.remove('show')});
 });
 
@@ -2039,7 +2114,7 @@ document.addEventListener('click',function(e){
 [['How long does it take?','Most pairs are done in 2–4 hours. Rush gets you to the front of the line.'],
  ['What shoes do you clean?','Sneakers, runners, cleats, canvas, suede, knit — if you wear it on your feet, bring it.'],
  ['Will stains fully come out?','Almost always. Deep-set stains get Elite-level stain work, and we will tell you straight if something is permanent.'],
- ['How do I pay?','Pay at pickup. Cash, Venmo, or Apple Pay — whatever is easier.'],
+ ['How do I pay?','Pay at pickup with cash, Venmo (@stocktoncardon), or Apple Pay — or Venmo right away when you book.'],
  ['What is Monthly?','One Deep clean every month for $20, so your rotation never falls off.']]
 .forEach(function(f){
   var d=document.createElement('div');d.className='faq';
@@ -2118,14 +2193,14 @@ function openSheet(title,opts){
 function closeSheet(){
   var wasOpen=$('#sheet').classList.contains('open');
   $('#sheet').classList.remove('open');setInert($('#sheet'),true);
-  if(!$('#modal').classList.contains('open')){
+  if(!$('#modal').classList.contains('open')&&!$('#venmoSheet').classList.contains('open')){
     $('#scrim').classList.remove('open');
     document.documentElement.classList.remove('locked');document.body.classList.remove('locked');
     if(wasOpen)resetBars(window.scrollY,400);
   }
 }
 $('#sheetClose').addEventListener('click',closeSheet);
-$('#scrim').addEventListener('click',function(){closeSheet();closeModal()});
+$('#scrim').addEventListener('click',function(){closeSheet();closeModal();closeVenmo()});
 $('#menuSheet').addEventListener('click',function(){
   closeMenu();
   openSheet('Quick actions',[
@@ -2199,6 +2274,15 @@ var DOW_L=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday
 var MON_S=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 var MON_L=['January','February','March','April','May','June','July','August','September','October','November','December'];
 function dateAt(offset){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+offset);return d}
+/* Sundays are Stockton's rest day — never bookable. Anything that would
+   land on a Sunday (today, tomorrow, next week, a stray tap) moves to Monday. */
+function isSunday(offset){return dateAt(offset).getDay()===0}
+function nextBookableOffset(offset){
+  var o=offset;
+  while(o<DAYS_AHEAD&&isSunday(o))o++;
+  if(o<DAYS_AHEAD)return o;
+  o=DAYS_AHEAD-1;while(o>0&&isSunday(o))o--;return o;
+}
 function fmtTime(mins){
   var h=Math.floor(mins/60)%24,m=mins%60,ap=h>=12?'PM':'AM',h12=h%12||12;
   return h12+':'+(m<10?'0':'')+m+' '+ap;
@@ -2207,6 +2291,7 @@ function fmtTime(mins){
 var SLOT_MINS=[];for(var sm=8*60;sm<=19*60;sm+=30)SLOT_MINS.push(sm);
 var SLOT_GROUPS=[['Morning','8 AM – 12 PM',8*60,12*60],['Afternoon','12 – 5 PM',12*60,17*60],['Evening','5 – 7 PM',17*60,19*60+1]];
 function slotState(offset,idx){
+  if(isSunday(offset))return 'closed';
   var mins=SLOT_MINS[idx];
   if(offset===0){
     var now=new Date(),nowMins=now.getHours()*60+now.getMinutes();
@@ -2232,7 +2317,7 @@ function shortDateLabel(offset){
 }
 state.dateOffset=0;state.slotIdx=SLOT_MINS.indexOf(16*60);
 (function pickDefault(){
-  /* today at 4 PM if it's still open, else the next open slot in the 4 weeks */
+  /* today at 4 PM if it's still open, else the next open slot in the 4 weeks (Sundays skipped) */
   if(slotState(0,state.slotIdx)==='open'||slotState(0,state.slotIdx)==='few')return;
   for(var o=0;o<DAYS_AHEAD;o++){
     for(var i=0;i<SLOT_MINS.length;i++){
@@ -2249,16 +2334,17 @@ syncStateWhen();
 
 var dateStrip=$('#dateStrip'),calGrid=$('#calGrid');
 for(var di=0;di<DAYS_AHEAD;di++)(function(offset){
-  var d=dateAt(offset),open=openCount(offset);
+  var d=dateAt(offset),rest=isSunday(offset),open=openCount(offset);
   var c=document.createElement('button');
-  c.className='dateCard';c.dataset.offset=offset;
-  c.setAttribute('aria-label',fullDateLabel(offset)+', '+open+' times open');
+  c.className='dateCard'+(rest?' rest':'');c.dataset.offset=offset;
+  c.setAttribute('aria-label',rest?fullDateLabel(offset)+' — closed, Sundays I rest':fullDateLabel(offset)+', '+open+' times open');
   c.innerHTML=(offset===0?'<span class="todayDot"></span>':'')+
-    '<span class="dow">'+(offset===0?'Today':offset===1?'Tmrw':DOW_S[d.getDay()])+'</span>'+
+    '<span class="dow">'+(rest?'Sun':offset===0?'Today':offset===1?'Tmrw':DOW_S[d.getDay()])+'</span>'+
     '<span class="num">'+d.getDate()+'</span>'+
     '<span class="mon">'+MON_S[d.getMonth()]+'</span>'+
-    '<span class="open">'+open+' open</span>';
-  c.addEventListener('click',function(){selectDate(offset,true);buzz()});
+    '<span class="open">'+(rest?'Rest day':open+' open')+'</span>';
+  if(rest)c.disabled=true;
+  else c.addEventListener('click',function(){selectDate(offset,true);buzz()});
   dateStrip.appendChild(c);
 })(di);
 /* mini calendar, aligned to weekdays */
@@ -2266,12 +2352,13 @@ for(var di=0;di<DAYS_AHEAD;di++)(function(offset){
   var lead=dateAt(0).getDay();
   for(var b=0;b<lead;b++){var bl=document.createElement('span');bl.className='calBlank';calGrid.appendChild(bl)}
   for(var i=0;i<DAYS_AHEAD;i++)(function(offset){
-    var d=dateAt(offset);
+    var d=dateAt(offset),rest=isSunday(offset);
     var c=document.createElement('button');
-    c.className='calDay'+(offset===0?' today':'');c.dataset.offset=offset;
-    c.setAttribute('aria-label',fullDateLabel(offset));
-    c.innerHTML=d.getDate()+'<small>'+(offset===0?'Today':MON_S[d.getMonth()])+'</small>';
-    c.addEventListener('click',function(){selectDate(offset,true);buzz()});
+    c.className='calDay'+(offset===0?' today':'')+(rest?' rest':'');c.dataset.offset=offset;
+    c.setAttribute('aria-label',rest?fullDateLabel(offset)+' — closed, Sundays I rest':fullDateLabel(offset));
+    c.innerHTML=d.getDate()+'<small>'+(rest?'Rest':offset===0?'Today':MON_S[d.getMonth()])+'</small>';
+    if(rest)c.disabled=true;
+    else c.addEventListener('click',function(){selectDate(offset,true);buzz()});
     calGrid.appendChild(c);
   })(i);
 })();
@@ -2319,16 +2406,22 @@ function weekendOffset(){
   var dow=dateAt(0).getDay();
   return dow===6?0:(6-dow+7)%7||7;
 }
+function jumpOffset(j){
+  return nextBookableOffset(j==='today'?0:j==='tomorrow'?1:j==='weekend'?weekendOffset():7);
+}
 $$('#quickRow [data-jump]').forEach(function(b){
   b.addEventListener('click',function(){
-    var j=b.getAttribute('data-jump');
-    var offset=j==='today'?0:j==='tomorrow'?1:j==='weekend'?weekendOffset():7;
-    selectDate(offset,true);buzz();
+    selectDate(jumpOffset(b.getAttribute('data-jump')),true);buzz();
   });
 });
 
 function renderSlots(){
   var offset=state.dateOffset,box=$('#slotGroups');box.innerHTML='';
+  if(isSunday(offset)){
+    box.innerHTML='<div class="slotRest"><b>Sundays I rest</b><span>Closed for drop-offs — pick Monday instead.</span></div>';
+    var rl=$('#spotsLbl');rl.classList.remove('swap');rl.textContent='Closed Sundays';
+    return;
+  }
   var stagger=0;
   SLOT_GROUPS.forEach(function(g){
     var wrap=document.createElement('div');wrap.className='slotGroup';
@@ -2381,13 +2474,14 @@ function markSelectedDate(){
     var on=+c.dataset.offset===state.dateOffset;
     c.classList.toggle('sel',on);c.setAttribute('aria-pressed',on?'true':'false');
   });
-  var j=state.dateOffset===0?'today':state.dateOffset===1?'tomorrow':
-    state.dateOffset===weekendOffset()?'weekend':state.dateOffset===7?'nextweek':'';
+  var j=state.dateOffset===jumpOffset('today')?'today':state.dateOffset===jumpOffset('tomorrow')?'tomorrow':
+    state.dateOffset===jumpOffset('weekend')?'weekend':state.dateOffset===jumpOffset('nextweek')?'nextweek':'';
   $$('#quickRow [data-jump]').forEach(function(b){
     b.classList.toggle('on',b.getAttribute('data-jump')===j);
   });
 }
 function selectDate(offset,scroll){
+  offset=nextBookableOffset(offset);
   var changed=offset!==state.dateOffset;
   state.dateOffset=offset;
   /* keep the same time if it's open that day, else land on the nearest open slot */
@@ -2465,6 +2559,7 @@ $$('[data-back]').forEach(function(b){
   b.addEventListener('click',function(){setStep(+b.getAttribute('data-back'))});
 });
 function renderSummary(){
+  if(isSunday(state.dateOffset)){state.dateOffset=nextBookableOffset(state.dateOffset);syncStateWhen()}
   var rows='<div class="summaryLine"><span>Clean</span><b>'+state.service.name+' · '+money(state.service.price)+'</b></div>';
   ADDONS.forEach(function(a){
     if(state.addons[a.id])rows+='<div class="summaryLine"><span>'+a.name+'</span><b>+'+money(a.price)+'</b></div>';
@@ -2474,7 +2569,7 @@ function renderSummary(){
   var readyMins=SLOT_MINS[state.slotIdx];
   rows+='<div class="summaryLine"><span>Drop-off</span><b style="text-align:right">'+state.day+'<br>'+state.time+'</b></div>'+
     '<div class="summaryLine"><span>Ready</span><b>'+fmtTime(readyMins+120)+'–'+fmtTime(readyMins+240)+' same day</b></div>'+
-    '<div class="summaryLine"><span>Paying with</span><b>'+(state.pay||'Cash')+' · at pickup</b></div>'+
+    '<div class="summaryLine"><span>Paying with</span><b>'+(state.pay==='Venmo'?'Venmo · @stocktoncardon':(state.pay||'Cash')+' · at pickup')+'</b></div>'+
     '<div class="summaryLine" style="border:0"><span>Total at pickup</span><b style="font-family:\'DM Serif Display\',Georgia,serif;font-size:30px;color:var(--accent)">'+money(total())+'</b></div>';
   $('#summaryCard').innerHTML=rows;
   updateFallbackLinks();
@@ -2499,18 +2594,18 @@ function bookingText(){
     '. Drop-off: '+state.day+' at '+state.time+
     '. Total: '+money(total())+' at pickup, paying with '+(state.pay||'Cash')+'.'+who;
 }
-function copyText(txt,msg){
+function copyText(txt,msg,quiet){
   msg=msg||'Booking text copied ✓';
   function fallback(){
     try{
       var ta=document.createElement('textarea');ta.value=txt;
       ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);
       ta.select();document.execCommand('copy');document.body.removeChild(ta);
-      toast(msg);
+      if(!quiet)toast(msg);
     }catch(e){toast(txt)}
   }
   if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(txt).then(function(){toast(msg)},fallback);
+    navigator.clipboard.writeText(txt).then(function(){if(!quiet)toast(msg)},fallback);
   }else fallback();
 }
 
@@ -2594,18 +2689,66 @@ function updateFallbackLinks(){
     '&body='+encodeURIComponent(txt);
 }
 
+/* ---------- venmo: username pop-up, pay-now deep link ---------- */
+var VENMO_USER='@stocktoncardon';
+function venmoPayUrl(){
+  return 'https://venmo.com/stocktoncardon?txn=pay&amount='+total()+
+    '&note='+encodeURIComponent('FreshOut '+state.service.name+' clean');
+}
+function refreshVenmo(){
+  var amt=total();
+  $('#venmoAmt').textContent=state.service.name+' clean · '+money(amt)+' total';
+  var pay=$('#venmoPayNow');
+  pay.href=venmoPayUrl();pay.textContent='Pay '+money(amt)+' on Venmo →';
+  var mp=$('#modalVenmoPay');
+  mp.href=venmoPayUrl();mp.textContent='Pay '+money(amt)+' now →';
+}
+function openVenmo(){
+  refreshVenmo();
+  barAnchorY=window.scrollY;
+  document.documentElement.classList.add('locked');document.body.classList.add('locked');
+  $('#venmoSheet').classList.add('open');setInert($('#venmoSheet'),false);
+  $('#scrim').classList.add('open');buzz();
+}
+function closeVenmo(){
+  var wasOpen=$('#venmoSheet').classList.contains('open');
+  $('#venmoSheet').classList.remove('open');setInert($('#venmoSheet'),true);
+  if(!$('#modal').classList.contains('open')&&!$('#sheet').classList.contains('open')){
+    $('#scrim').classList.remove('open');
+    document.documentElement.classList.remove('locked');document.body.classList.remove('locked');
+    if(wasOpen)resetBars(window.scrollY,400);
+  }
+}
+function copyVenmo(btn){
+  /* feedback lives on the tapped button — a toast would sit on the sheet */
+  copyText(VENMO_USER,'Venmo username copied ✓',true);buzz();
+  if(btn){
+    var old=btn.textContent;btn.textContent='Copied ✓';
+    setTimeout(function(){btn.textContent=old},1600);
+  }
+}
+$('#venmoUser').addEventListener('click',function(){copyVenmo(this)});
+$('#venmoCopy').addEventListener('click',function(){copyVenmo(this)});
+$('#modalVenmoCopy').addEventListener('click',function(){copyVenmo(this)});
+$('#venmoLater').addEventListener('click',closeVenmo);
+
 /* ---------- ways to pay: one choice, synced everywhere ---------- */
 $$('.payCard').forEach(function(card){
   card.addEventListener('click',function(){
-    if(state.pay===card.dataset.pay){buzz();return}
+    if(state.pay===card.dataset.pay){
+      buzz();
+      if(card.dataset.pay==='Venmo')openVenmo();
+      return;
+    }
     state.pay=card.dataset.pay;buzz();
     $$('.payCard').forEach(function(c){
       var on=c.dataset.pay===state.pay;
       c.classList.toggle('sel',on);c.setAttribute('aria-pressed',on?'true':'false');
     });
-    toast(state.pay+' at pickup ✓');
     if(currentStep===3&&!submitting)renderSummary();
     updateFallbackLinks();
+    if(state.pay==='Venmo')openVenmo();
+    else toast(state.pay+' at pickup ✓');
   });
 });
 
@@ -2831,6 +2974,8 @@ function bookingSucceeded(){
   updateFallbackLinks();
   var detail=state.service.name+' clean · '+state.day+' at '+state.time+' · '+money(total())+
     ' at pickup ('+(state.pay||'Cash')+') · Ref '+bookRef+'. ';
+  refreshVenmo();
+  $('#modalVenmo').hidden=state.pay!=='Venmo';
   setTimeout(function(){
     $('#modalSummary').textContent='Stockton just got notified — no DM needed. '+detail+
       'He\'ll text '+custPhone()+' when they\'re ready. Want it in his texts too? Tap Text below.';
@@ -2869,7 +3014,7 @@ function bookingFailed(serverMsg){
 function closeModal(){
   var wasOpen=$('#modal').classList.contains('open');
   $('#modal').classList.remove('open');setInert($('#modal'),true);
-  if(!$('#sheet').classList.contains('open')){
+  if(!$('#sheet').classList.contains('open')&&!$('#venmoSheet').classList.contains('open')){
     $('#scrim').classList.remove('open');
     document.documentElement.classList.remove('locked');document.body.classList.remove('locked');
     if(wasOpen)resetBars(window.scrollY,400);
