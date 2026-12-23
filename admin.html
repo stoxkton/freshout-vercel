@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SLKC Admin — Reward Codes</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, system-ui, sans-serif; margin: 0; padding: 20px; max-width: 640px; margin-inline: auto; }
+  h1 { font-size: 22px; } h2 { font-size: 16px; margin-top: 28px; }
+  label { display: block; font-size: 13px; margin: 12px 0 4px; opacity: .75; }
+  input, select, button { font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid #8886; width: 100%; box-sizing: border-box; }
+  button { margin-top: 14px; font-weight: 600; cursor: pointer; }
+  .row { display: flex; gap: 10px; } .row > * { flex: 1; }
+  .card { border: 1px solid #8886; border-radius: 14px; padding: 14px; margin-top: 12px; }
+  .code { font-size: 24px; font-weight: 700; letter-spacing: .04em; word-break: break-all; }
+  .muted { opacity: .65; font-size: 13px; }
+  .item { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #8884; font-size: 14px; }
+  .item button { width: auto; margin: 0; padding: 4px 10px; font-size: 13px; }
+  #msg { margin-top: 12px; font-size: 14px; min-height: 1.2em; }
+</style>
+</head>
+<body>
+<h1>SLKC Reward Codes</h1>
+<p class="muted">Issue one-time $5 Deep codes. A referral invite is for a past customer to share — when their friend books, you get the referrer's code in your booking notification to text them. A quote code goes to the customer after you approve their quote.</p>
+
+<label for="secret">Admin secret</label>
+<input id="secret" type="password" autocomplete="off" placeholder="Stored only for this tab session">
+
+<div class="card">
+  <h2 style="margin-top:0">Issue a code</h2>
+  <label for="type">Type</label>
+  <select id="type">
+    <option value="referral_invite">Referral invite (customer shares with a friend)</option>
+    <option value="quote">Quote code (after approving their quote)</option>
+  </select>
+  <label for="name">Customer first name</label>
+  <input id="name" autocomplete="off" placeholder="Jake">
+  <label for="phone">Customer phone (optional, blocks self-referral)</label>
+  <input id="phone" inputmode="tel" autocomplete="off" placeholder="385-555-0100">
+  <button id="issue">Issue code</button>
+  <div id="issued"></div>
+</div>
+
+<div id="msg"></div>
+
+<h2>Recent codes</h2>
+<button id="refresh">Refresh list</button>
+<div id="list"></div>
+
+<h2>Recent bookings</h2>
+<div id="bookings"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const secretInput = $('secret');
+secretInput.value = sessionStorage.getItem('slkc-admin-secret') || '';
+secretInput.addEventListener('input', () => sessionStorage.setItem('slkc-admin-secret', secretInput.value));
+
+async function api(payload) {
+  const r = await fetch('/api/rewards', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-admin-secret': secretInput.value },
+    body: JSON.stringify(payload),
+  });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok || !data.ok) throw new Error(data.error || ('HTTP ' + r.status));
+  return data;
+}
+function say(text) { $('msg').textContent = text; }
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function fmtDate(ts) { return ts ? new Date(ts).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : ''; }
+
+$('issue').addEventListener('click', async () => {
+  try {
+    say('Issuing…');
+    const data = await api({ action: 'issue', type: $('type').value, name: $('name').value, phone: $('phone').value });
+    $('issued').innerHTML = '<div class="card"><div class="muted">Text this code to ' + esc($('name').value) + ' — shown once, expires ' + fmtDate(data.expiresAt) + '</div><div class="code">' + esc(data.code) + '</div><button id="copy">Copy code</button></div>';
+    $('copy').addEventListener('click', () => navigator.clipboard.writeText(data.code));
+    say('Issued.');
+    refresh();
+  } catch (e) { say('Could not issue: ' + e.message); }
+});
+
+async function refresh() {
+  try {
+    const [codes, bookings] = await Promise.all([api({ action: 'list' }), api({ action: 'bookings' })]);
+    $('list').innerHTML = codes.codes.length ? codes.codes.map((c) =>
+      '<div class="item"><div><strong>' + esc(c.ownerName || c.referrerName) + '</strong> · ' + esc(c.type.replace('_', ' ')) +
+      '<div class="muted">' + esc(c.status) + ' · expires ' + fmtDate(c.expiresAt) + (c.redeemedAt ? ' · used ' + fmtDate(c.redeemedAt) : '') + '</div></div>' +
+      (c.status === 'active' ? '<button data-revoke="' + esc(c.id) + '">Revoke</button>' : '') + '</div>'
+    ).join('') : '<p class="muted">No codes yet.</p>';
+    document.querySelectorAll('[data-revoke]').forEach((b) => b.addEventListener('click', async () => {
+      try { await api({ action: 'revoke', id: b.dataset.revoke }); say('Revoked.'); refresh(); }
+      catch (e) { say('Could not revoke: ' + e.message); }
+    }));
+    $('bookings').innerHTML = bookings.bookings.length ? bookings.bookings.map((b) =>
+      '<div class="item"><div><strong>' + esc(b.name) + '</strong> · ' + esc(b.service) + ' $' + esc(b.total ?? b.basePrice) +
+      (b.status ? ' · <strong>' + esc(b.status.replace('_', '-')) + '</strong>' : '') +
+      '<div class="muted">' + esc(b.date) + ' ' + esc(b.time) + ' · ' + esc(b.phone) + (b.codeUsed ? ' · code ' + esc(b.codeUsed) : '') +
+      (b.referrerRevoked ? ' · referrer code revoked' : '') + (b.referrerAlreadyRedeemed ? ' · referrer already used their code' : '') + '</div></div>' +
+      (!b.status ? '<div><button data-cancel="' + esc(b.id) + '">Cancel</button> <button data-noshow="' + esc(b.id) + '">No-show</button></div>' : '') + '</div>'
+    ).join('') : '<p class="muted">No bookings yet.</p>';
+    const cancelBooking = async (bookingId, reason) => {
+      try {
+        const data = await api({ action: 'cancel_booking', bookingId, reason });
+        say(data.referrerRevoked ? 'Booking ' + reason.replace('_', '-') + ' — referrer code revoked.'
+          : data.referrerAlreadyRedeemed ? 'Booking ' + reason.replace('_', '-') + ' — referrer already used their code, flagged only.'
+          : 'Booking ' + reason.replace('_', '-') + '.');
+        refresh();
+      } catch (e) { say('Could not cancel: ' + e.message); }
+    };
+    document.querySelectorAll('[data-cancel]').forEach((b) => b.addEventListener('click', () => cancelBooking(b.dataset.cancel, 'cancelled')));
+    document.querySelectorAll('[data-noshow]').forEach((b) => b.addEventListener('click', () => cancelBooking(b.dataset.noshow, 'no_show')));
+  } catch (e) { say('Could not load: ' + e.message + ' (check the admin secret)'); }
+}
+$('refresh').addEventListener('click', refresh);
+if (secretInput.value) refresh();
+</script>
+</body>
+</html>

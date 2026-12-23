@@ -588,8 +588,6 @@ body.bars-hidden .navInner{opacity:0;pointer-events:none;
 .field input:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(168,90,36,.16);transform:scale(1.01)}
 .field.bad input,.field.bad textarea{border-color:var(--clay);box-shadow:0 0 0 4px rgba(176,74,50,.16)}
 .field.shake,.codeRow.shake{animation:fieldShake .45s var(--ease)}
-#genFriendField,#genQuoteField{max-height:190px;opacity:1;overflow:hidden;transition:max-height .5s var(--ease),opacity .35s ease,margin .5s var(--ease)}
-#genFriendField.collapsed,#genQuoteField.collapsed{max-height:0;opacity:0;margin-top:0;pointer-events:none}
 .field textarea{display:block;font:inherit;font-size:17px;font-weight:600;line-height:1.45;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:15px 16px;outline:none;resize:none;min-height:96px;transition:border-color .3s,background-color .3s,box-shadow .3s}
 @keyframes fieldShake{20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}90%{transform:translateX(2px)}}
 .bookNote{text-align:center;color:var(--dim);font-weight:600;font-size:13.5px;line-height:1.5;margin:12px 6px 0;transition:color .3s}
@@ -600,6 +598,7 @@ body.bars-hidden .navInner{opacity:0;pointer-events:none;
 #bookFallback h3{font-size:26px}
 #bookFallback p{color:var(--dim);font-weight:600;line-height:1.5;margin:7px 0 0;transition:color .3s}
 #bookFallback .fallbackDetail{font-size:12.5px;font-weight:700;letter-spacing:.02em;overflow-wrap:anywhere;opacity:.85}
+#bookFallback .fallbackCodeWarn{color:var(--clay);font-weight:800}
 .holdBtn[disabled]{cursor:default}
 /* rewards */
 .rewardGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
@@ -613,32 +612,6 @@ body.bars-hidden .navInner{opacity:0;pointer-events:none;
 .rewardRule{margin-top:16px;text-align:center;font-weight:800;font-size:16px}
 .rewardRule b{color:var(--accent);transition:color .3s}
 .rewardRule s{color:var(--dim);font-weight:700}
-.genCard{margin-top:22px}
-.genToggle{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);border:1px solid var(--line);
-  border-radius:999px;padding:6px;transition:background-color .35s,border-color .35s}
-.genToggle button{border-radius:999px;padding:13px 6px;font-weight:800;font-size:15.5px;color:var(--dim);
-  transition:transform .35s var(--spring),background-color .3s,color .3s}
-.genToggle button:active{transform:scale(.95)}
-.genToggle button.on{background:var(--accent);color:var(--cream)}
-.codeCard{margin-top:20px;border-radius:22px;padding:26px 18px;text-align:center;color:var(--cream);
-  background:linear-gradient(135deg,var(--brown),#5a3a20);border:1px dashed rgba(255,248,236,.45);
-  box-shadow:0 20px 40px rgba(51,36,26,.32);overflow:hidden}
-.exampleBadge{display:inline-block;padding:5px 12px;margin-bottom:10px;border-radius:999px;border:1px solid var(--amber-soft);color:var(--amber-soft);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:11px}
-.codeCard small{display:block;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:11px;color:var(--amber-soft)}
-.codeCard .code{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(34px,9vw,52px);letter-spacing:.06em;
-  margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:font-size .3s ease}
-.codeCard .code span{display:inline-block;animation:codePop .55s var(--spring) both}
-@keyframes codePop{from{opacity:0;transform:translateY(18px) rotate(-4deg) scale(.7)}}
-.codeCard p{color:#ecdcC4;font-weight:600;margin:8px 0 0;font-size:14.5px}
-.codeActions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-.codeActions a,.codeActions button{display:block;text-align:center;text-decoration:none;border-radius:999px;
-  padding:16px 8px;font-weight:800;font-size:16px;transition:transform .35s var(--spring),background-color .3s,color .3s,border-color .3s}
-.codeActions a{background:var(--accent);color:var(--cream);box-shadow:0 14px 30px rgba(124,63,22,.3)}
-.codeActions button{border:1px solid var(--line);background:var(--panel);color:var(--ink)}
-.codeActions a:active,.codeActions button:active{transform:scale(.95)}
-.genBook{width:100%;margin-top:10px;border-radius:999px;padding:16px;font-weight:800;font-size:16px;
-  background:var(--brown);color:var(--cream);transition:transform .35s var(--spring),background-color .3s,color .3s}
-.genBook:active{transform:scale(.97)}
 /* ways to pay */
 .payGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
 .payCard{position:relative;border-radius:22px;border:2px solid var(--line);background:var(--panel);
@@ -701,10 +674,23 @@ body.bars-hidden .navInner{opacity:0;pointer-events:none;
 .codeRow button{flex:none;border-radius:16px;padding:0 22px;background:var(--accent);color:var(--cream);
   font-weight:800;font-size:16px;transition:transform .35s var(--spring),background-color .3s}
 .codeRow button:active{transform:scale(.93)}
+.codeRow button:disabled{opacity:.65;cursor:default}
+.codeRow button:disabled:active{transform:none}
 .codeMsg{font-weight:700;font-size:14.5px;line-height:1.5;margin:12px 2px 0;color:var(--dim);transition:color .3s,opacity .3s}
 .codeMsg.good{color:var(--accent)}
 .codeMsg.bad{color:var(--clay)}
 .codeMsg button{color:var(--accent);font-weight:800;text-decoration:underline;padding:2px 2px;min-height:0}
+/* code gate: forward is blocked until an entered code is verified + Deep */
+.codeGate{margin-top:14px;border-radius:22px;padding:17px 18px;background:var(--panel2);
+  border:1px solid var(--clay);font-weight:700;line-height:1.5;
+  transition:opacity .4s ease,transform .45s var(--spring),background-color .35s,border-color .35s}
+.codeGate.shake{animation:fieldShake .45s var(--ease)}
+.codeGateBtns{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
+.codeGateBtns button{border-radius:999px;padding:12px 17px;font-weight:800;font-size:15px;
+  transition:transform .35s var(--spring),background-color .3s,color .3s,border-color .3s}
+.codeGateBtns button:active{transform:scale(.94)}
+.codeGateBtns .gateMain{background:var(--accent);color:var(--cream)}
+.codeGateBtns .gateAlt{border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 footer{padding:64px 0 30px;text-align:center;color:var(--dim);font-weight:600}
 
 @media(max-width:640px){
@@ -863,47 +849,16 @@ footer{padding:64px 0 30px;text-align:center;color:var(--dim);font-weight:600}
       <div class="rewardCard">
         <div class="amt">$5 off</div>
         <h3>Drop a quote</h3>
-        <p>Say something nice about your clean — get $5 off your next one.</p>
+        <p>Leave a quote when you book. Once SLKC approves it, you get a one-time code for $5 off a Deep clean.</p>
       </div>
       <div class="rewardCard">
         <div class="amt">$5 + $5</div>
         <h3>Bring a friend</h3>
-        <p>They book, you both get $5 off. Everybody walks fresh.</p>
+        <p>After your clean, SLKC gives you a referral invite to share. Your friend books a Deep clean with it and gets $5 off — then you earn your own one-time $5 Deep code.</p>
       </div>
     </div>
-    <p class="rewardRule">Deep clean only · <s>$25</s> → <b>$20</b> · codes work when you book</p>
+    <p class="rewardRule">Codes are issued by SLKC · each works once · Deep only · <s>$25</s> → <b>$20</b></p>
 
-    <div class="glass genCard">
-      <h3 style="font-size:28px">Make your code</h3>
-      <p style="color:var(--dim);font-weight:600;margin:6px 0 16px;line-height:1.5">Type the names — your code builds itself.</p>
-      <div class="genToggle" role="tablist" aria-label="Reward type">
-        <button id="genReferral" class="on" aria-pressed="true">Referral</button>
-        <button id="genQuote" aria-pressed="false">Quote</button>
-      </div>
-      <div class="field" id="genYouField">
-        <label for="genYou" id="genYouLbl">Your name (you're sending them)</label>
-        <input id="genYou" type="text" autocomplete="name" autocapitalize="words" placeholder="e.g. Jake" maxlength="24">
-      </div>
-      <div class="field" id="genFriendField">
-        <label for="genFriend">Your friend's name</label>
-        <input id="genFriend" type="text" autocapitalize="words" placeholder="e.g. Sam" maxlength="24">
-      </div>
-      <div class="field collapsed" id="genQuoteField">
-        <label for="genQuoteText">Your quote</label>
-        <textarea id="genQuoteText" rows="3" maxlength="240" placeholder="e.g. My Dunks came back looking brand new — best clean I've had."></textarea>
-      </div>
-      <div class="codeCard" id="codeCard">
-        <span class="exampleBadge" id="codeExampleBadge">Example</span>
-        <small id="codeCardLbl">Example referral code</small>
-        <div class="code" id="codeOut">JAKE-SAM-XXX</div>
-        <p id="codeCardSub">Example only — type both names above to make your real code.</p>
-      </div>
-      <div class="codeActions">
-        <button id="codeCopy">Copy code</button>
-        <a id="codeText" href="sms:+13855762000">Text it to Stockton</a>
-      </div>
-      <button class="genBook" id="codeBook">Book a Deep clean with this code →</button>
-    </div>
   </section>
 
   <section class="wrap reveal">
@@ -1027,6 +982,7 @@ footer{padding:64px 0 30px;text-align:center;color:var(--dim);font-weight:600}
     <div id="step1">
       <div class="pickGrid" id="pickGrid"></div>
       <button class="nextBtn" id="toStep2">Pick a time →</button>
+      <div class="codeGate" id="codeGate1" hidden aria-live="polite"></div>
     </div>
 
     <div id="step2" hidden>
@@ -1059,6 +1015,7 @@ footer{padding:64px 0 30px;text-align:center;color:var(--dim);font-weight:600}
         <div class="ready"><b id="pickReady"></b><small>ready to wear</small></div>
       </div>
       <button class="nextBtn" id="toStep3">Review →</button>
+      <div class="codeGate" id="codeGate2" hidden aria-live="polite"></div>
       <button class="backBtn" data-back="1">← Back</button>
     </div>
 
@@ -1074,7 +1031,7 @@ footer{padding:64px 0 30px;text-align:center;color:var(--dim);font-weight:600}
         <p>Your name and number, so Stockton knows whose pair it is and can text you when they're ready.</p>
         <div class="field" id="nameField">
           <label for="custName">Your name</label>
-          <input id="custName" type="text" autocomplete="name" autocapitalize="words" placeholder="e.g. Jake" maxlength="60">
+          <input id="custName" type="text" autocomplete="name" autocapitalize="words" placeholder="Your name" maxlength="60">
         </div>
         <div class="field" id="phoneField">
           <label for="custPhone">Your phone</label>
@@ -1083,12 +1040,20 @@ footer{padding:64px 0 30px;text-align:center;color:var(--dim);font-weight:600}
       </div>
       <div class="glass fieldCard">
         <h3>Got a reward code?</h3>
-        <p>$5 off a Deep clean — quote or referral. Paste the whole code, including the check code at the end. No code? Skip it.</p>
+        <p>$5 off a Deep clean. Codes are issued by SLKC, work once, and are Deep only. No code? Skip it.</p>
         <div class="codeRow">
-          <input id="codeInput" type="text" autocapitalize="characters" autocomplete="off" placeholder="e.g. JAKE-SAM-XXX" maxlength="64" aria-label="Reward code">
+          <input id="codeInput" type="text" autocapitalize="characters" autocomplete="off" placeholder="Paste your SLKC code" maxlength="64" aria-label="Reward code">
           <button id="codeApply">Apply</button>
         </div>
         <p class="codeMsg" id="codeMsg" aria-live="polite"></p>
+      </div>
+      <div class="glass fieldCard">
+        <h3>Leave a quote</h3>
+        <p>Optional. If SLKC approves your quote, you'll get a one-time $5 Deep code — it's issued after approval, not instantly.</p>
+        <div class="field">
+          <label for="quoteText">Your quote</label>
+          <textarea id="quoteText" rows="3" maxlength="240" placeholder="My Dunks came back looking brand new — best clean I've had."></textarea>
+        </div>
       </div>
       <div class="glass fieldCard">
         <h3>How you'll pay</h3>
@@ -1120,6 +1085,7 @@ footer{padding:64px 0 30px;text-align:center;color:var(--dim);font-weight:600}
       <div id="bookFallback" hidden>
         <h3 id="fallbackTitle">That didn't go through</h3>
         <p id="fallbackMsg">No stress — your booking is written out for you. Tap below and it'll send as a text instead, so Stockton still gets it.</p>
+        <p class="fallbackCodeWarn" id="fallbackCodeWarn" hidden></p>
         <p class="fallbackDetail" id="fallbackDetail" hidden></p>
         <a id="fallbackSms" class="dmLink" href="sms:+13855762000">Text my booking to 385-576-2000 →</a>
         <a id="fallbackMail" class="ghostBtn" style="display:block;text-align:center;text-decoration:none;padding:16px;margin-top:10px" href="mailto:slkcshoecleaning@gmail.com">Or email it instead</a>
@@ -1218,49 +1184,15 @@ var ADDONS=[
  {id:'rush',name:'Rush it',price:10,desc:'Front of the line. Done in about an hour.',tip:'Same-day games and events, covered.'},
  {id:'protect',name:'Protect spray',price:8,desc:'Water + stain shield after the clean.',tip:'Makes the next clean way easier.'}
 ];
-var state={service:SERVICES[1],addons:{},day:'Today',time:'4:00 PM',dirtService:SERVICES[0],pay:'Cash',code:''};
+var state={service:SERVICES[1],addons:{},day:'Today',time:'4:00 PM',dirtService:SERVICES[0],pay:'Cash',code:'',codeChecked:false,codeDiscount:0,codeInvalidFor:''};
 function money(n){return '$'+n}
-/* Reward codes are signed: NAME-NAME-XXX / QUOTE-NAME-XXX, where XXX is a
-   3-character checksum of the names. Only codes the generator signed
-   validate — a hand-typed JHONNY-SAM (or JHONNY-SAM-ABC with a guessed
-   ending) is rejected. Alphabet skips look-alikes (no I/L/O/U). */
-function rewardChecksum(base){
-  var alpha='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
-  var s='SLKC-fresh-2026|'+base+'|6202-hserf-CKLS';
-  var h=0x811c9dc5>>>0,i;
-  for(i=0;i<s.length;i++){
-    h=(h^s.charCodeAt(i))>>>0;
-    h=Math.imul(h,0x01000193)>>>0;
-    h=(h^(h>>>13))>>>0;
-    h=Math.imul(h,0x5bd1e995)>>>0;
-    h=(h^(h>>>15))>>>0;
-  }
-  for(i=s.length-1;i>=0;i--){
-    h=(h^(s.charCodeAt(i)+0x9e37))>>>0;
-    h=Math.imul(h,0x85ebca6b)>>>0;
-    h=(h^(h>>>13))>>>0;
-  }
-  h=(h^(h>>>16))>>>0;
-  h=Math.imul(h,0x7feb352d)>>>0;
-  h=(h^(h>>>15))>>>0;
-  return alpha.charAt(h&31)+alpha.charAt((h>>>5)&31)+alpha.charAt((h>>>10)&31);
-}
-function signRewardCode(base){return base+'-'+rewardChecksum(base)}
-function normalizeRewardCode(raw){
-  var code=(raw||'').trim().toUpperCase().replace(/[\s_]+/g,'').replace(/[‐-―−]/g,'-');
-  var m=code.match(/^([A-Z]+-[A-Z]+)-([0-9A-Z]{3})$/);
-  if(m){
-    /* forgive look-alike typing in the check code only: O→0, I/L→1, U→V */
-    var chk=m[2].replace(/O/g,'0').replace(/[IL]/g,'1').replace(/U/g,'V');
-    code=m[1]+'-'+chk;
-  }
-  return code;
-}
-function isValidRewardCode(code){
-  var m=(code||'').match(/^([A-Z]+-[A-Z]+)-([0-9A-HJKMNP-TV-Z]{3})$/);
-  return !!m&&m[2]===rewardChecksum(m[1]);
-}
-function discount(){return (isValidRewardCode(state.code)&&state.service.id==='deep')?5:0}
+/* Reward codes are issued and verified by SLKC's server — the browser
+   cannot mint or validate one. A discount only shows after /api/rewards
+   checks the code, and the server re-verifies (and burns it) at booking. */
+function normalizeRewardCode(raw){return (raw||'').trim().toUpperCase()}
+function discount(){return (state.code&&state.codeChecked&&state.service.id==='deep')?(state.codeDiscount||5):0}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function total(){var t=state.service.price;ADDONS.forEach(function(a){if(state.addons[a.id])t+=a.price});return Math.max(0,t-discount())}
 var toastTimer;
 function toast(msg){var t=$('#toast'),was=t.classList.contains('show');t.textContent=msg;t.classList.add('show');
@@ -2357,6 +2289,17 @@ $('#ctxShare').addEventListener('click',function(){
 /* ---------- booking flow ---------- */
 function selectService(s){
   state.service=s;
+  var enteredCode=(typeof normalizeRewardCode==='function'&&$('#codeInput'))
+    ?normalizeRewardCode($('#codeInput').value):'';
+  if(enteredCode&&s.id!=='deep'){
+    setCodeMsg('bad','✕ Discount removed — rewards are Deep only. Switch to Deep or remove the code to continue. '+
+      '<button type="button" id="codeSwitch">Switch to Deep ($25 → $20)</button>');
+  }else if(enteredCode&&state.codeChecked&&enteredCode===state.code){
+    setCodeMsg('good','✓ '+money(state.codeDiscount||5)+' off Deep applied — $25 → $20. Checked, not used until you book. '+
+      '<button type="button" id="codeRemove">Remove</button>');
+  }
+  if(typeof currentStep!=='undefined'&&currentStep===3&&!submitting)renderSummary();
+  if(typeof refreshCodeGate==='function')refreshCodeGate(false);
   $$('.pickCard').forEach(function(c){c.classList.toggle('sel',c.dataset.id===s.id)});
   openPanel(s.id);
 }
@@ -2683,8 +2626,8 @@ function setStep(n){
     })});
   },outMs);
 }
-$('#toStep2').addEventListener('click',function(){setStep(2)});
-$('#toStep3').addEventListener('click',function(){setStep(3)});
+$('#toStep2').addEventListener('click',function(){if(forwardAllowed())setStep(2)});
+$('#toStep3').addEventListener('click',function(){if(forwardAllowed())setStep(3)});
 $$('[data-back]').forEach(function(b){
   b.addEventListener('click',function(){setStep(+b.getAttribute('data-back'))});
 });
@@ -2695,7 +2638,7 @@ function renderSummary(){
     if(state.addons[a.id])rows+='<div class="summaryLine"><span>'+a.name+'</span><b>+'+money(a.price)+'</b></div>';
   });
   if(state.code&&discount()>0)
-    rows+='<div class="summaryLine"><span>Reward · '+state.code+'</span><b style="color:var(--accent)">−$5</b></div>';
+    rows+='<div class="summaryLine"><span>Reward · '+escapeHtml(state.code)+'</span><b style="color:var(--accent)">−'+money(discount())+'</b></div>';
   var readyMins=SLOT_MINS[state.slotIdx];
   rows+='<div class="summaryLine"><span>Drop-off</span><b style="text-align:right">'+state.day+'<br>'+state.time+'</b></div>'+
     '<div class="summaryLine"><span>Ready</span><b>'+fmtTime(readyMins+120)+'–'+fmtTime(readyMins+240)+' same day</b></div>'+
@@ -2710,7 +2653,8 @@ var BIZ_PHONE='385-576-2000',BIZ_PHONE_TEL='+13855762000',BIZ_EMAIL='slkcshoecle
    function forwards them to Stockton as a push notification. The
    notification destination stays server-side, never in this page, so
    customer details aren't exposed on a public channel. Success is
-   only claimed when /api/book answers HTTP 200. */
+   only claimed when /api/book answers ok — it prices the booking and
+   verifies/burns any one-time reward code server-side. */
 var BOOK_API_URL='/api/book';
 function custName(){return $('#custName').value.trim()}
 function custPhone(){return $('#custPhone').value.trim()}
@@ -2718,9 +2662,11 @@ function bookingText(){
   var extras=ADDONS.filter(function(a){return state.addons[a.id]})
     .map(function(a){return a.name}).join(', ');
   var who=custName()?(' I\'m '+custName()+(custPhone()?(', my number is '+custPhone()):'')+'.'):'';
+  var quote=$('#quoteText')?$('#quoteText').value.trim():'';
   return 'Hey Stockton! I want to book a '+state.service.name+' clean ('+money(state.service.price)+')'+
     (extras?' + '+extras:'')+
-    ((state.code&&discount()>0)?'. Reward code '+state.code+' (−$5)':'')+
+    ((state.code&&discount()>0)?'. Reward code '+state.code+' (−'+money(discount())+')':'')+
+    (quote?'. My quote: \u201c'+quote+'\u201d':'')+
     '. Drop-off: '+state.day+' at '+state.time+' (Utah time)'+
     '. Total: '+money(total())+(state.pay==='Venmo'?', paying with Venmo (now or at pickup)':' at pickup, paying with '+(state.pay||'Cash'))+'.'+who;
 }
@@ -2792,19 +2738,38 @@ function validateBooking(){
   var d=custPhone().replace(/\D/g,'');
   if(d.length===11&&d.charAt(0)==='1')d=d.slice(1);
   if(d.length!==10)return fieldBad('#phoneField','#custPhone','Add a 10-digit phone number');
-  /* A code typed but never Applied still gets checked before booking:
-     fake ones stop the booking with the error showing, real ones apply
-     first so the customer sees the new total before holding again. */
-  var entered=$('#codeInput').value.trim();
-  if(entered&&normalizeRewardCode(entered)!==state.code){
-    var ok=applyCode(entered);
+  /* Hard rule: an entered code blocks booking until it is verified
+     real AND Deep is selected. Fake, unverified, still-checking, or
+     non-Deep = no booking; fix it or remove it to continue. A typed
+     but never-Applied code gets checked first (checking never burns
+     it), then they hold again with the verified total showing. */
+  var entered=normalizeRewardCode($('#codeInput').value);
+  if(entered){
+    if(state.service.id==='deep'&&state.codeChecked&&entered===state.code)return true;
     $('.codeRow').scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'center'});
-    toast(ok?'Code applied — check your total, then hold to book':'That reward code isn\'t valid');
+    if(codeChecking){
+      shakeCodeRow();toast('Checking your code — one sec');
+      return false;
+    }
+    if(state.service.id!=='deep'){
+      applyCode(entered);
+      toast('Reward codes are Deep only — switch to Deep or remove the code');
+      return false;
+    }
+    if(state.codeInvalidFor===entered+'|deep'){
+      setCodeMsg('bad','✕ That code isn\'t valid — no discount applied. Fix the code or remove it to continue. '+
+        '<button type="button" id="codeRemove">Remove code</button>');
+      shakeCodeRow();toast('That reward code isn\'t valid');
+      return false;
+    }
+    applyCode(entered).then(function(ok){
+      toast(ok?'Code checked — check your total, then hold to book':'That reward code isn\'t valid');
+    });
     return false;
   }
-  if(state.code&&!isValidRewardCode(state.code)){applyCode(state.code);return false}
   return true;
 }
+$('#quoteText').addEventListener('input',function(){updateFallbackLinks()});
 $('#custName').addEventListener('input',function(){
   $('#nameField').classList.remove('bad');updateFallbackLinks();
 });
@@ -2832,17 +2797,17 @@ function updateFallbackLinks(){
 
 /* ---------- venmo: username pop-up, pay-now deep link ---------- */
 var VENMO_USER='@stocktoncardon';
-function venmoPayUrl(){
-  return 'https://venmo.com/stocktoncardon?txn=pay&amount='+total()+
+function venmoPayUrl(amt){
+  return 'https://venmo.com/stocktoncardon?txn=pay&amount='+(typeof amt==='number'?amt:total())+
     '&note='+encodeURIComponent('SLKC '+state.service.name+' clean');
 }
-function refreshVenmo(){
-  var amt=total();
+function refreshVenmo(serverTotal){
+  var amt=(typeof serverTotal==='number')?serverTotal:total();
   $('#venmoAmt').textContent=state.service.name+' clean · '+money(amt)+' total';
   var pay=$('#venmoPayNow');
-  pay.href=venmoPayUrl();pay.textContent='Pay '+money(amt)+' now on Venmo →';
+  pay.href=venmoPayUrl(amt);pay.textContent='Pay '+money(amt)+' now on Venmo →';
   var mp=$('#modalVenmoPay');
-  mp.href=venmoPayUrl();mp.textContent='Pay '+money(amt)+' now →';
+  mp.href=venmoPayUrl(amt);mp.textContent='Pay '+money(amt)+' now →';
 }
 function openVenmo(){
   refreshVenmo();
@@ -2894,135 +2859,205 @@ $$('.payCard').forEach(function(card){
   });
 });
 
-/* ---------- rewards: code generator + apply in booking ---------- */
-var genMode='referral',lastGenCode='';
-function nameCode(v){return (v||'').trim().split(/\s+/)[0].replace(/[^a-zA-Z]/g,'').toUpperCase()}
-function genCode(){
-  var you=nameCode($('#genYou').value)||'JAKE';
-  var base=(genMode==='quote')?'QUOTE-'+you:you+'-'+(nameCode($('#genFriend').value)||'SAM');
-  return signRewardCode(base);
+/* ---------- rewards: server-checked one-time codes ----------
+   Codes are issued by SLKC only. Apply asks /api/rewards to check the
+   code — checking never burns it; the server re-verifies and burns it
+   when the booking lands. No code can be minted or validated here. */
+var REWARDS_API_URL='/api/rewards';
+var codeCheckSeq=0,codeChecking=false;
+function setCodeMsg(cls,html){
+  var msg=$('#codeMsg');msg.className='codeMsg'+(cls?' '+cls:'');msg.innerHTML=html||'';
+  var rm=$('#codeRemove');
+  if(rm)rm.addEventListener('click',function(){
+    codeCheckSeq++;codeChecking=false;
+    $('#codeInput').value='';setApplyBtn(false);
+    clearCodeDiscount('');
+    refreshCodeGate(false);
+    toast('Code removed');
+  });
+  var sw=$('#codeSwitch');
+  if(sw)sw.addEventListener('click',function(){
+    selectService(SERVICES[1]);
+    var entered=normalizeRewardCode($('#codeInput').value);
+    if(!(state.codeChecked&&entered===state.code))applyCode(entered);
+    else refreshCodeGate(false);
+  });
 }
-function genNamesReady(){
-  if(!nameCode($('#genYou').value)){toast('Add your name first');$('#genYou').focus();return false}
-  if(genMode==='referral'&&!nameCode($('#genFriend').value)){
-    toast('Add your friend\'s name first');$('#genFriend').focus();return false;
-  }
-  return true;
+function setApplyBtn(checking){
+  var b=$('#codeApply');b.disabled=!!checking;b.textContent=checking?'Checking…':'Apply';
 }
-function renderGenCode(){
-  var you=nameCode($('#genYou').value),friend=nameCode($('#genFriend').value);
-  var isExample=!you||(genMode==='referral'&&!friend);
-  /* Until real names are in, show XXX instead of a working check code —
-     the example on screen must never be a usable code. */
-  var code=isExample?genCode().slice(0,-3)+'XXX':genCode();
-  /* Longer names + check code shrink to fit — the whole code stays visible. */
-  $('#codeOut').style.fontSize=code.length<=11?''
-    :code.length<=14?'clamp(20px,6.6vw,40px)'
-    :code.length<=18?'clamp(17px,5.4vw,34px)'
-    :code.length<=24?'clamp(14px,4.4vw,28px)':'clamp(11px,3.6vw,22px)';
-  if(code!==lastGenCode){
-    lastGenCode=code;
-    $('#codeOut').innerHTML=code.split('').map(function(ch,i){
-      return '<span style="animation-delay:'+(i*35)+'ms">'+ch+'</span>';
-    }).join('');
-  }
-  $('#codeExampleBadge').hidden=!isExample;
-  $('#codeCardLbl').textContent=(isExample?'Example ':'Your ')+(genMode==='quote'?'quote code':'referral code');
-  $('#codeCardSub').textContent=isExample
-    ?'Example only — type '+(genMode==='quote'?'your name':'both names')+' above to make your real code, check code and all.'
-    :(genMode==='quote'
-      ?'Use the whole code, check code included, on your next Deep clean — $25 → $20.'
-      :((friend?($('#genFriend').value.trim().split(/\s+/)[0]):'Your friend')+
-        ' books a Deep clean with this — you both save $5.'));
-  var quoteText=$('#genQuoteText').value.trim();
-  var msg=genMode==='quote'
-    ?'Hey Stockton! Here\'s my quote for SLKC Shoe Cleaning'+(quoteText?': \u201c'+quoteText+'\u201d':'')+' — my code is '+code+' for $5 off my next Deep clean.'
-    :'Hey Stockton! I\'m sending '+(friend?$('#genFriend').value.trim().split(/\s+/)[0]:'my friend')+
-      ' your way — our referral code is '+code+'. $5 off for both of us on a Deep clean.';
-  $('#codeText').href='sms:'+BIZ_PHONE_TEL+'?&body='+encodeURIComponent(msg);
+function clearCodeDiscount(msgText){
+  codeCheckSeq++;codeChecking=false;setApplyBtn(false);
+  state.code='';state.codeChecked=false;state.codeDiscount=0;state.codeInvalidFor='';
+  if(typeof msgText==='string')setCodeMsg('',escapeHtml(msgText));
+  if(typeof currentStep!=='undefined'&&currentStep===3&&!submitting)renderSummary();
+  else if(typeof updateFallbackLinks==='function')updateFallbackLinks();
 }
-function setGenMode(mode){
-  genMode=mode;buzz();
-  $('#genReferral').classList.toggle('on',mode==='referral');
-  $('#genQuote').classList.toggle('on',mode==='quote');
-  $('#genReferral').setAttribute('aria-pressed',mode==='referral'?'true':'false');
-  $('#genQuote').setAttribute('aria-pressed',mode==='quote'?'true':'false');
-  $('#genFriendField').classList.toggle('collapsed',mode==='quote');
-  $('#genQuoteField').classList.toggle('collapsed',mode!=='quote');
-  $('#genYouLbl').textContent=mode==='quote'?'Your name':'Your name (you\'re sending them)';
-  lastGenCode='';renderGenCode();
+function shakeCodeRow(){
+  var row=$('.codeRow');row.classList.add('shake');buzz([30,40,30]);
+  setTimeout(function(){row.classList.remove('shake')},500);
 }
-$('#genReferral').addEventListener('click',function(){setGenMode('referral')});
-$('#genQuote').addEventListener('click',function(){setGenMode('quote')});
-['#genYou','#genFriend','#genQuoteText'].forEach(function(sel){
-  $(sel).addEventListener('input',renderGenCode);
-});
-$('#codeText').addEventListener('click',function(e){
-  if(!genNamesReady()){e.preventDefault();return}
-  if(genMode==='quote'&&!$('#genQuoteText').value.trim()){
-    e.preventDefault();toast('Write your quote first');$('#genQuoteText').focus();
-  }
-});
-$('#codeCopy').addEventListener('click',function(){
-  if(!genNamesReady())return;
-  copyText(genCode(),'Code copied ✓');buzz();
-});
-$('#codeBook').addEventListener('click',function(){
-  if(!genNamesReady())return;
-  selectService(SERVICES[1]);
-  applyCode(genCode());
-  go('book');
-  toast('Deep clean + code '+state.code+' — pick your time');
-});
-renderGenCode();
-
 function applyCode(raw){
   var code=normalizeRewardCode(raw);
-  var msg=$('#codeMsg');
   $('#codeInput').value=code;
-  if(!isValidRewardCode(code)){
-    state.code='';
-    msg.className='codeMsg bad';
-    msg.textContent=!code
-      ?'Enter a code first — or skip it, no code needed to book.'
-      :(/^[A-Z]+-[A-Z]+$/.test(code)
-        ?'✕ That code isn\'t valid — real codes end with a check code, like JAKE-SAM-XXX. Make yours in Rewards above and paste the whole thing.'
-        :'✕ That code isn\'t valid — the check code at the end doesn\'t match. Copy the whole code exactly as it was made in Rewards (like JAKE-SAM-XXX), or clear it to book without one.');
-    var row=$('.codeRow');row.classList.add('shake');buzz([30,40,30]);
-    setTimeout(function(){row.classList.remove('shake')},500);
+  if(!code){
+    clearCodeDiscount('');
+    setCodeMsg('bad','Enter a code first — or skip it, no code needed to book.');
+    shakeCodeRow();refreshCodeGate(false);
+    return Promise.resolve(false);
+  }
+  if(state.service.id!=='deep'){
+    /* Keep a prior verification of this exact code; anything else is
+       unverified and blocks forward until Deep + a valid check. */
+    if(!(state.codeChecked&&code===state.code)){
+      state.code='';state.codeChecked=false;state.codeDiscount=0;
+    }
+    setCodeMsg('bad','✕ Rewards are Deep only — no discount on the '+escapeHtml(state.service.name)+
+      ' clean. Switch to Deep or remove the code to continue. '+
+      '<button type="button" id="codeSwitch">Switch to Deep ($25 → $20)</button>');
+    shakeCodeRow();refreshCodeGate(false);
+    if(currentStep===3&&!submitting)renderSummary();else updateFallbackLinks();
+    return Promise.resolve(false);
+  }
+  var seq=++codeCheckSeq;
+  codeChecking=true;setApplyBtn(true);
+  setCodeMsg('','Checking your code…');
+  refreshCodeGate(false);
+  var ctrl=('AbortController' in window)?new AbortController():null;
+  var timer=setTimeout(function(){if(ctrl)ctrl.abort()},10000);
+  var opts={method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({action:'check',code:code,service:state.service.id})};
+  if(ctrl)opts.signal=ctrl.signal;
+  return fetch(REWARDS_API_URL,opts).then(function(res){
+    return res.text().then(function(txt){
+      var data=null;try{data=JSON.parse(txt)}catch(e){}
+      return {status:res.status,data:data};
+    });
+  }).then(function(r){
+    clearTimeout(timer);
+    /* Stale answer: the code or service changed while checking. */
+    if(seq!==codeCheckSeq)return false;
+    if(normalizeRewardCode($('#codeInput').value)!==code||state.service.id!=='deep'){
+      codeChecking=false;setApplyBtn(false);refreshCodeGate(false);return false;
+    }
+    codeChecking=false;setApplyBtn(false);
+    var d=r.data||{};
+    var valid=r.status>=200&&r.status<300&&d.ok!==false&&d.valid!==false&&(d.ok===true||d.valid===true);
+    if(!valid){
+      state.code='';state.codeChecked=false;state.codeDiscount=0;
+      if(d.error==='invalid_code'||d.valid===false||d.ok===false)
+        state.codeInvalidFor=code+'|deep';
+      setCodeMsg('bad','✕ That code isn\'t valid — no discount applied. Fix the code or remove it to continue. Codes are issued by SLKC, work once, and are Deep only. '+
+        '<button type="button" id="codeRemove">Remove code</button>');
+      shakeCodeRow();refreshCodeGate(false);
+      if(currentStep===3&&!submitting)renderSummary();else updateFallbackLinks();
+      return false;
+    }
+    state.code=code;state.codeChecked=true;state.codeInvalidFor='';
+    state.codeDiscount=(typeof d.discount==='number'&&d.discount>0)?d.discount:5;
+    setCodeMsg('good','✓ '+money(state.codeDiscount)+' off Deep applied — $25 → $20. Checked, not used until you book. '+
+      '<button type="button" id="codeRemove">Remove</button>');
+    buzz([14,40,14]);
+    refreshCodeGate(false);
+    if(currentStep===3&&!submitting)renderSummary();
+    updateFallbackLinks();
+    return true;
+  }).catch(function(){
+    clearTimeout(timer);
+    if(seq!==codeCheckSeq)return false;
+    codeChecking=false;setApplyBtn(false);
+    state.code='';state.codeChecked=false;state.codeDiscount=0;
+    setCodeMsg('bad','✕ That code couldn\'t be verified — no discount applied. Check it and try again, or book without one. '+
+      '<button type="button" id="codeRemove">Remove code</button>');
+    shakeCodeRow();refreshCodeGate(false);
     if(currentStep===3&&!submitting)renderSummary();else updateFallbackLinks();
     return false;
-  }
-  state.code=code;
-  if(state.service.id!=='deep'){
-    msg.className='codeMsg';
-    msg.innerHTML='Code saved — but rewards only work on the Deep clean. '+
-      '<button type="button" id="codeSwitch">Switch to Deep ($25 → $20)</button>';
-    $('#codeSwitch').addEventListener('click',function(){
-      selectService(SERVICES[1]);applyCode(state.code);
-    });
-  }else{
-    msg.className='codeMsg good';
-    msg.textContent='✓ '+code+' applied — $5 off. Deep clean $25 → $20.';
-    buzz([14,40,14]);
-  }
-  if(currentStep===3&&!submitting)renderSummary();
-  updateFallbackLinks();
-  return true;
+  });
 }
 $('#codeApply').addEventListener('click',function(){applyCode($('#codeInput').value)});
 $('#codeInput').addEventListener('keydown',function(e){
   if(e.key==='Enter'){e.preventDefault();applyCode(e.target.value);e.target.blur()}
 });
-/* Editing an applied code drops the discount right away — the total must
-   never keep a $5 the box no longer shows a valid code for. */
+/* Editing a checked code drops the discount right away — the total must
+   never keep a $5 the box no longer shows a verified code for. */
 $('#codeInput').addEventListener('input',function(e){
-  if(state.code&&normalizeRewardCode(e.target.value)!==state.code){
-    state.code='';
-    var msg=$('#codeMsg');msg.className='codeMsg';msg.textContent='';
-    if(currentStep===3&&!submitting)renderSummary();else updateFallbackLinks();
+  if(normalizeRewardCode(e.target.value)!==state.code){
+    if(state.code||codeChecking)clearCodeDiscount('');
+    else state.codeInvalidFor='';
   }
+  refreshCodeGate(false);
 });
+
+/* ---------- forward gate: entered code must be verified + Deep ---------- */
+function codeGateReason(){
+  var entered=normalizeRewardCode($('#codeInput').value);
+  if(!entered)return '';
+  if(state.service.id!=='deep')return 'deep';
+  if(codeChecking)return 'checking';
+  if(!(state.codeChecked&&entered===state.code))return 'unverified';
+  return '';
+}
+function refreshCodeGate(announce){
+  var reason=codeGateReason();
+  [1,2].forEach(function(n){
+    var gate=$('#codeGate'+n);
+    if(!gate)return;
+    if(!reason||(typeof currentStep!=='undefined'&&currentStep!==n)){
+      gate.hidden=true;gate.classList.remove('shake');return;
+    }
+    var text=reason==='deep'
+      ?'✕ Reward codes are Deep only — switch to the Deep clean or remove the code to continue.'
+      :reason==='checking'
+      ?'Checking your reward code — forward unlocks once it\'s verified.'
+      :'✕ That reward code hasn\'t been verified — fix it or remove it to continue.';
+    gate.innerHTML=escapeHtml(text)+'<div class="codeGateBtns">'+
+      (reason==='deep'?'<button type="button" class="gateMain" data-gate="deep">Switch to Deep ($25 → $20)</button>':'')+
+      (reason==='unverified'?'<button type="button" class="gateMain" data-gate="fix">Fix code</button>':'')+
+      '<button type="button" class="gateAlt" data-gate="remove">Remove code</button></div>';
+    gate.hidden=false;
+    $$('[data-gate]',gate).forEach(function(b){
+      b.addEventListener('click',function(){
+        var act=b.getAttribute('data-gate');
+        if(act==='remove'){
+          codeCheckSeq++;codeChecking=false;
+          $('#codeInput').value='';setApplyBtn(false);
+          clearCodeDiscount('');refreshCodeGate(false);
+          toast('Code removed');
+        }else if(act==='deep'){
+          selectService(SERVICES[1]);
+          var entered=normalizeRewardCode($('#codeInput').value);
+          if(state.codeChecked&&entered===state.code){refreshCodeGate(false);toast('Deep clean — code verified ✓')}
+          else{refreshCodeGate(true);toast('Deep clean — now verify your code to continue')}
+        }else if(act==='fix'){
+          setStep(3);
+          setTimeout(function(){
+            $('.codeRow').scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'center'});
+          },REDUCED?60:560);
+        }
+      });
+    });
+    if(announce){
+      gate.classList.remove('shake');
+      void gate.offsetWidth;
+      gate.classList.add('shake');
+      setTimeout(function(){gate.classList.remove('shake')},500);
+    }
+  });
+  return reason;
+}
+function forwardAllowed(){
+  var reason=refreshCodeGate(true);
+  if(!reason)return true;
+  buzz([30,40,30]);
+  toast(reason==='deep'
+    ?'Reward codes are Deep only — switch to Deep or remove the code'
+    :reason==='checking'
+    ?'Checking your code — one sec'
+    :'That reward code isn\'t verified — fix it or remove it to continue');
+  var gate=$('#codeGate'+currentStep);
+  if(gate&&!gate.hidden)gate.scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'center'});
+  return false;
+}
 
 /* hold-to-book -> sends the booking -> Stockton gets notified -> modal */
 var holdBtn=$('#holdBtn'),holdStart=null,holdRaf=null,holdDone=false,submitting=false;
@@ -3080,6 +3115,54 @@ function setProg(scale,secs){
   pf.style.transition='transform '+secs+'s cubic-bezier(.22,1,.36,1)';
   requestAnimationFrame(function(){pf.style.transform='scaleX('+scale+')'});
 }
+/* One idempotency key per booking: retries of the same details reuse
+   it (no double-book, no double-burned code); changed details or a
+   landed booking mint a fresh one. */
+var bookingKey='',bookingKeyFingerprint='',bookingLandedWithCode=false;
+function newIdempotencyKey(){
+  if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
+  var r='';
+  if(window.crypto&&crypto.getRandomValues){
+    var a=new Uint8Array(16);crypto.getRandomValues(a);
+    a.forEach(function(b){r+=('0'+b.toString(16)).slice(-2)});
+    return 'slkc-'+r;
+  }
+  return 'slkc-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12);
+}
+function bookingDateISO(){
+  var d=dateAt(state.dateOffset);
+  function pad(n){return ('0'+n).slice(-2)}
+  return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+}
+function bookingPayload(){
+  var extras=ADDONS.filter(function(a){return state.addons[a.id]})
+    .map(function(a){return a.name});
+  var readyMins=SLOT_MINS[state.slotIdx];
+  var quote=$('#quoteText').value.trim();
+  var message=
+    custName()+' · '+custPhone()+'\n'+
+    state.service.name+' clean'+(extras.length?' + '+extras.join(', '):'')+'\n'+
+    (state.code?'Reward code '+state.code+'\n':'')+
+    'Drop-off: '+state.day+' at '+state.time+' (Utah time)\n'+
+    'Ready: '+fmtTime(readyMins+120)+'–'+fmtTime(readyMins+240)+' same day\n'+
+    'Paying: '+(state.pay==='Venmo'?'Venmo (now or at pickup)':(state.pay||'Cash')+' at pickup')+
+    (quote?'\nQuote: \u201c'+quote+'\u201d':'');
+  /* No client-computed total: the server prices the booking and
+     re-verifies any code before burning it. */
+  return {
+    name:custName(),
+    phone:custPhone(),
+    service:state.service.id,
+    date:bookingDateISO(),
+    time:state.time,
+    code:state.code||'',
+    quote:quote,
+    notes:message,
+    message:message,
+    addons:extras,
+    pay:state.pay||'Cash'
+  };
+}
 function confirmBooking(){
   if(submitting)return;
   submitting=true;holdDone=true;buzz([18,50,18]);
@@ -3090,74 +3173,72 @@ function confirmBooking(){
   $('#holdLbl').textContent='Booking you in…';
   setProg(.55,1.4);
   bookRef='SLKC-'+Math.random().toString(36).slice(2,7).toUpperCase();
-  var extras=ADDONS.filter(function(a){return state.addons[a.id]})
-    .map(function(a){return a.name+' (+'+money(a.price)+')'}).join(', ')||'None';
-  var readyMins=SLOT_MINS[state.slotIdx];
-  var note=
-    custName()+' · '+custPhone()+'\n'+
-    state.service.name+' clean ('+money(state.service.price)+')'+
-    (extras!=='None'?' + '+extras:'')+'\n'+
-    ((state.code&&discount()>0)?'Reward code '+state.code+' (−$5)\n':'')+
-    'Drop-off: '+state.day+' at '+state.time+'\n'+
-    'Ready: '+fmtTime(readyMins+120)+'–'+fmtTime(readyMins+240)+' same day\n'+
-    'Total: '+money(total())+(state.pay==='Venmo'?' · Venmo (now or at pickup)':' at pickup · '+(state.pay||'Cash'))+'\n'+
-    'Ref '+bookRef;
-  bookingSubmit(note,function(ok,msg){
-    if(ok)bookingSucceeded();
-    else bookingFailed(msg);
-  });
-}
-/* Send the booking to Stockton via the same-origin /api/book endpoint
-   with JSON {title, message} — the serverless function there forwards
-   it to him server-side, so no cross-origin browser fetch and no
-   public notification channel is involved. Success means HTTP 200;
-   anything else falls through to the pre-written text button. */
-function bookingSubmit(note,cb){
-  var done=false;
-  function finish(ok,msg){if(done)return;done=true;cb(ok,msg)}
-  function attempt(url,opts,label,next){
-    var ctrl=('AbortController' in window)?new AbortController():null;
-    var settled=false;
-    var timer=setTimeout(function(){
-      if(ctrl)ctrl.abort();
-      fail(label+' timed out with no answer.');
-    },10000);
-    function fail(msg){
-      if(settled)return;settled=true;clearTimeout(timer);
-      if(next)next(msg);else finish(false,msg);
-    }
-    if(ctrl)opts.signal=ctrl.signal;
-    fetch(url,opts).then(function(res){
-      if(settled)return;
-      if(res.status===200){settled=true;clearTimeout(timer);finish(true,'')}
-      else fail(label+' replied HTTP '+res.status+' without confirming.');
-    }).catch(function(err){
-      fail(label+' was unreachable ('+((err&&err.name)||'network error')+').');
-    });
+  var payload=bookingPayload();
+  var fingerprint=JSON.stringify(payload);
+  if(fingerprint!==bookingKeyFingerprint||!bookingKey){
+    bookingKey=newIdempotencyKey();
+    bookingKeyFingerprint=fingerprint;
   }
-  /* Same-origin only: POST /api/book (owner's serverless forwarder;
-     the private notification destination lives server-side). */
-  attempt('/api/book',{
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({title:'New SLKC booking',message:note})
-  },'The booking route',function(msg){
-    finish(false,msg);
+  payload.idempotencyKey=bookingKey;
+  bookingSubmit(payload,function(result){
+    if(result.ok)bookingSucceeded(result.data||{});
+    else if(result.invalidCode)bookingCodeFailed();
+    else bookingFailed(result.msg);
   });
 }
-function bookingSucceeded(){
+/* POST the structured booking to same-origin /api/book. The server
+   prices it, verifies + burns any one-time code, and notifies
+   Stockton. Only a server ok confirms — anything else falls through
+   to the pre-written text button (graceful inside Muse preview,
+   where /api may not exist). */
+function bookingSubmit(payload,cb){
+  var done=false;
+  function finish(result){if(done)return;done=true;cb(result)}
+  var ctrl=('AbortController' in window)?new AbortController():null;
+  var timer=setTimeout(function(){
+    if(ctrl)ctrl.abort();
+    finish({ok:false,msg:'The booking route timed out with no answer.'});
+  },12000);
+  var opts={method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(payload)};
+  if(ctrl)opts.signal=ctrl.signal;
+  fetch(BOOK_API_URL,opts).then(function(res){
+    return res.text().then(function(txt){
+      var data=null;try{data=JSON.parse(txt)}catch(e){}
+      return {status:res.status,data:data};
+    });
+  }).then(function(r){
+    clearTimeout(timer);
+    var d=r.data||{};
+    if(d.ok===false&&d.error==='invalid_code'){finish({ok:false,invalidCode:true});return}
+    if(r.status>=200&&r.status<300&&d.ok!==false){finish({ok:true,data:d});return}
+    finish({ok:false,msg:'The booking route replied HTTP '+r.status+' without confirming.'});
+  }).catch(function(err){
+    clearTimeout(timer);
+    finish({ok:false,msg:'The booking route was unreachable ('+((err&&err.name)||'network error')+').'});
+  });
+}
+function bookingSucceeded(data){
   submitting=false;buzz([18,50,18,50,30]);
   if(smsTimer){clearTimeout(smsTimer);smsTimer=null}
+  /* Landed: the next booking is a new one, with a fresh key. */
+  bookingKey='';bookingKeyFingerprint='';
+  bookingLandedWithCode=!!state.code;
   setProg(1,.4);
   $('#holdLbl').textContent='Booked ✓';
   var fb=$('#bookFallback');fb.classList.remove('show');fb.hidden=true;
   updateFallbackLinks();
-  var detail=state.service.name+' clean · '+state.day+' at '+state.time+' (Utah time) · '+money(total())+
+  if(data.bookingId)bookRef=String(data.bookingId);
+  var serverTotal=(typeof data.total==='number')?data.total:null;
+  var shownTotal=(serverTotal!==null)?serverTotal:total();
+  var detail=state.service.name+' clean · '+state.day+' at '+state.time+' (Utah time) · '+money(shownTotal)+
+    ((typeof data.discount==='number'&&data.discount>0)?' (reward −'+money(data.discount)+' applied)':'')+
     (state.pay==='Venmo'?' · Venmo (now or at pickup)':' at pickup ('+(state.pay||'Cash')+')')+' · Ref '+bookRef+'. ';
-  refreshVenmo();
+  refreshVenmo(serverTotal!==null?serverTotal:undefined);
   $('#modalVenmo').hidden=state.pay!=='Venmo';
   setTimeout(function(){
     $('#modalSummary').textContent='Stockton just got notified — no DM needed. '+detail+
+      (data.warning?'SLKC will confirm by text. ':'')+
       'He\'ll text '+custPhone()+' the exact drop-off address (American Fork area, halfway meetup if needed) and again when they\'re ready. Need to cancel or reschedule? Text him as soon as you can. Want it in his texts too? Tap Text below.';
     barAnchorY=window.scrollY;
     document.documentElement.classList.add('locked');document.body.classList.add('locked');
@@ -3165,6 +3246,27 @@ function bookingSucceeded(){
     $('#modal').classList.add('open');setInert($('#modal'),false);
     $('#scrim').classList.add('open');
   },520);
+}
+/* Server rejected the code at booking: keep every detail, drop the
+   discount, and let them remove the code and hold again. */
+function bookingCodeFailed(){
+  submitting=false;holdDone=false;buzz([40,60,40]);
+  holdBtn.disabled=false;
+  holdBtn.style.background='';holdBtn.style.color='';
+  $('#holdLbl').textContent='Hold to book';
+  setProg(0,.55);
+  var hf=$('#holdFill');
+  hf.style.transition='transform .55s cubic-bezier(.22,1,.36,1)';hf.style.transform='scaleX(0)';
+  $$('[data-back]').forEach(function(b){b.disabled=false});
+  state.code='';state.codeChecked=false;state.codeDiscount=0;
+  state.codeInvalidFor=normalizeRewardCode($('#codeInput').value)+'|deep';
+  setCodeMsg('bad','✕ That code isn\'t valid — it wasn\'t used and no discount was applied. Remove it and hold to book without one, or check the code and Apply again. '+
+    '<button type="button" id="codeRemove">Remove code</button>');
+  shakeCodeRow();
+  renderSummary();
+  updateFallbackLinks();
+  $('.codeRow').scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'center'});
+  toast('That reward code isn\'t valid — booking not sent');
 }
 function bookingFailed(serverMsg){
   submitting=false;holdDone=false;buzz([40,60,40]);
@@ -3179,6 +3281,12 @@ function bookingFailed(serverMsg){
   var fb=$('#bookFallback');
   $('#fallbackTitle').textContent='That didn\'t go through';
   $('#fallbackMsg').textContent='The notification didn\'t confirm. Tap below and your booking sends as a pre-written text to Stockton ('+BIZ_PHONE+') instead — that lands as his notification. Ref '+bookRef+'.';
+  var enteredCode=normalizeRewardCode($('#codeInput').value)||state.code;
+  var warn=$('#fallbackCodeWarn');
+  if(enteredCode){
+    warn.textContent='⚠ Your reward code was NOT used or redeemed by texting — the discount is not applied automatically. Keep the code in your text and SLKC will need to apply it manually.';
+    warn.hidden=false;
+  }else warn.hidden=true;
   var det=$('#fallbackDetail');
   if(serverMsg){det.textContent='What happened: '+serverMsg;det.hidden=false}
   else det.hidden=true;
@@ -3199,6 +3307,13 @@ function closeModal(){
     $('#scrim').classList.remove('open');
     document.documentElement.classList.remove('locked');document.body.classList.remove('locked');
     if(wasOpen)resetBars(window.scrollY,400);
+  }
+  if(wasOpen&&bookingLandedWithCode){
+    /* The code burned when the booking landed — clear it so the next
+       booking can't re-send a spent code. */
+    bookingLandedWithCode=false;
+    $('#codeInput').value='';
+    clearCodeDiscount('');refreshCodeGate(false);
   }
   if(wasOpen)resetHold();
 }
