@@ -2481,10 +2481,12 @@ function renderSummary(){
   resetHold();
 }
 var BIZ_PHONE='385-576-2000',BIZ_PHONE_TEL='+13855762000',BIZ_EMAIL='slkcshoecleaning@gmail.com';
-/* Booking notifications go out as an ntfy push to Stockton's topic —
-   no email form, no activation step. Success is only claimed when
-   ntfy answers HTTP 200. */
-var NTFY_URL='https://ntfy.sh/freshout-bookings-stockton-7f3k9';
+/* Bookings post to the same-origin /api/book endpoint — a serverless
+   function forwards them to Stockton as a push notification. The
+   notification destination stays server-side, never in this page, so
+   customer details aren't exposed on a public channel. Success is
+   only claimed when /api/book answers HTTP 200. */
+var BOOK_API_URL='/api/book';
 function custName(){return $('#custName').value.trim()}
 function custPhone(){return $('#custPhone').value.trim()}
 function bookingText(){
@@ -2779,18 +2781,17 @@ function confirmBooking(){
     'Ready: '+fmtTime(readyMins+120)+'–'+fmtTime(readyMins+240)+' same day\n'+
     'Total: '+money(total())+' at pickup · '+(state.pay||'Cash')+'\n'+
     'Ref '+bookRef;
-  ntfySubmit(note,function(ok,msg){
+  bookingSubmit(note,function(ok,msg){
     if(ok)bookingSucceeded();
     else bookingFailed(msg);
   });
 }
-/* POST the booking to Stockton's ntfy topic. Primary route uses the
-   Title / Priority / Tags headers. If that request fails before ntfy
-   answers (e.g. a browser preflight block), retry once as a simple
-   request with the same fields as query params — no preflight, same
-   topic, same push. Either way, success means ntfy replied HTTP 200;
+/* Send the booking to Stockton via the same-origin /api/book endpoint
+   with JSON {title, message} — the serverless function there forwards
+   it to him server-side, so no cross-origin browser fetch and no
+   public notification channel is involved. Success means HTTP 200;
    anything else falls through to the pre-written text button. */
-function ntfySubmit(note,cb){
+function bookingSubmit(note,cb){
   var done=false;
   function finish(ok,msg){if(done)return;done=true;cb(ok,msg)}
   function attempt(url,opts,label,next){
@@ -2813,21 +2814,12 @@ function ntfySubmit(note,cb){
       fail(label+' was unreachable ('+((err&&err.name)||'network error')+').');
     });
   }
-  attempt(NTFY_URL,{
+  attempt(BOOK_API_URL,{
     method:'POST',
-    headers:{'Title':'New FreshOut booking','Priority':'high','Tags':'shoe'},
-    body:note
-  },'The notification route',function(firstMsg){
-    $('#holdLbl').textContent='Trying backup route…';
-    setProg(.85,1.6);
-    attempt(NTFY_URL+'?title='+encodeURIComponent('New FreshOut booking')+
-      '&priority=high&tags=shoe',{
-      method:'POST',
-      headers:{'Content-Type':'text/plain'},
-      body:note
-    },'The backup route',function(secondMsg){
-      finish(false,firstMsg+' '+secondMsg);
-    });
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({title:'New FreshOut booking',message:note})
+  },'The booking route',function(msg){
+    finish(false,msg);
   });
 }
 function bookingSucceeded(){
