@@ -146,7 +146,15 @@ body.bars-hidden .topbar{transform:translate3d(0,calc(-100% - 14px),0);opacity:0
 .hero h1 .word{display:inline-block;animation:rise .8s var(--spring) both}
 .hero h1 .word:nth-child(3){animation-delay:.1s}
 @keyframes rise{from{transform:translateY(46px);opacity:0}}
-.heroSub{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:14px;color:#f3e4cb;font-weight:600}
+.heroSlogan{font-family:"DM Serif Display",Georgia,serif;font-style:italic;font-weight:400;
+  font-size:clamp(21px,5.2vw,33px);line-height:1.3;color:var(--cream);max-width:620px;margin-top:20px;
+  text-shadow:0 10px 34px rgba(30,18,8,.7);animation:rise .8s var(--spring) .18s both}
+.heroSlogan::before{content:"";display:block;width:52px;height:1px;margin-bottom:16px;
+  background:linear-gradient(90deg,var(--amber-soft),rgba(232,176,106,0))}
+.heroSlogan em{color:var(--amber-soft)}
+.heroSub{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:16px;color:#f3e4cb;font-weight:600}
+.footerSlogan{font-family:"DM Serif Display",Georgia,serif;font-style:italic;font-weight:400;
+  font-size:clamp(19px,4.6vw,24px);line-height:1.35;color:var(--ink);max-width:520px;margin:18px auto 6px;padding:0 18px}
 .stars{color:var(--amber-soft);letter-spacing:2px;font-size:15px}
 .heroCardRow{display:flex;gap:12px;align-items:stretch;margin-top:20px}
 .tiltCard{position:relative;flex:1;min-height:118px;border-radius:24px;overflow:hidden;border:1px solid rgba(255,248,236,.35);
@@ -748,6 +756,7 @@ footer{padding:64px 0 30px;text-align:center;color:var(--dim);font-weight:600}
     <div class="heroBg" id="heroBg"></div>
     <div class="heroInner">
       <h1><span class="word">Dirty in.</span><br><span class="word out">Clean out.</span></h1>
+      <p class="heroSlogan">“You used to look down and see how dirty your shoes were. Now you look down to <em>admire them</em>.”</p>
       <div class="heroSub"><span class="stars">★★★★★</span><span>Drop them off beat. Pick them up brand new.</span></div>
       <div class="heroCardRow">
         <div class="tiltCard" id="tiltCard" role="img" aria-label="Black sneaker floating in a dark studio — drag to tilt">
@@ -917,7 +926,7 @@ footer{padding:64px 0 30px;text-align:center;color:var(--dim);font-weight:600}
     </div>
   </section>
 
-  <footer><span class="brand brandFooter" role="img" aria-label="SLKC Shoe Cleaning"><span class="brandText"><b>SLKC</b><span class="brandLine" aria-hidden="true"></span><small>Shoe Cleaning</small></span></span><p>Dirty in. Clean out. 2–4 hours.</p></footer>
+  <footer><span class="brand brandFooter" role="img" aria-label="SLKC Shoe Cleaning"><span class="brandText"><b>SLKC</b><span class="brandLine" aria-hidden="true"></span><small>Shoe Cleaning</small></span></span><p class="footerSlogan">“You used to look down and see how dirty your shoes were. Now you look down to admire them.”</p><p>Dirty in. Clean out. 2–4 hours.</p></footer>
 </div>
 
 <!-- ============ CLEANS ============ -->
@@ -2993,7 +3002,9 @@ function bookingSubmit(note,cb){
       fail(label+' was unreachable ('+((err&&err.name)||'network error')+').');
     });
   }
-  attempt(BOOK_API_URL,{
+  /* Same-origin only: POST /api/book (owner's serverless forwarder;
+     the private notification destination lives server-side). */
+  attempt('/api/book',{
     method:'POST',
     headers:{'Content-Type':'application/json'},
     body:JSON.stringify({title:'New SLKC booking',message:note})
